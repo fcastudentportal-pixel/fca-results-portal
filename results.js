@@ -131,7 +131,6 @@ async function init() {
     "error"
   );
 }
-}
 
 function cacheDom() {
   [

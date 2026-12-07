@@ -115,12 +115,22 @@ async function init() {
   createAssessmentControls();
 
   try {
-    await loadInitialData();
-    await refreshAssessment();
-  } catch (error) {
-    console.error("FCA Results initialization error:", error);
-    showGlobalMessage(getErrorMessage(error), "error");
-  }
+  await loadInitialData();
+
+  // Load the general results release status.
+  await loadReleaseStatus();
+
+  // Load the selected assessment release status.
+  await refreshAssessment();
+
+} catch (error) {
+  console.error("FCA Results initialization error:", error);
+
+  showGlobalMessage(
+    getErrorMessage(error),
+    "error"
+  );
+}
 }
 
 function cacheDom() {

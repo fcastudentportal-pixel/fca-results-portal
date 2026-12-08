@@ -1115,14 +1115,14 @@ function calculateSubjectPercentage(papers, values) {
 function getSeniorGrade(percentage) {
   const value = Number(percentage);
 
-  if (value >= 80) return {grade:1,remark:"Pass with Distinction (Outstanding)",passed:true};
-  if (value >= 70) return {grade:2,remark:"Pass with Distinction (Excellent)",passed:true};
-  if (value >= 65) return {grade:3,remark:"Pass with Credit (Good)",passed:true};
-  if (value >= 60) return {grade:4,remark:"Pass with Credit (Competent)",passed:true};
+  if (value >= 90) return {grade:1,remark:"Pass with Distinction (Outstanding)",passed:true};
+  if (value >= 85) return {grade:2,remark:"Pass with Distinction (Excellent)",passed:true};
+  if (value >= 75) return {grade:3,remark:"Pass with Credit (Good)",passed:true};
+  if (value >= 65) return {grade:4,remark:"Pass with Credit (Competent)",passed:true};
   if (value >= 55) return {grade:5,remark:"Pass with Credit (Satisfactory)",passed:true};
   if (value >= 50) return {grade:6,remark:"Pass with Credit (Minimum Credit)",passed:true};
-  if (value >= 45) return {grade:7,remark:"Ordinary Pass",passed:true};
-  if (value >= 40) return {grade:8,remark:"Ordinary Pass",passed:true};
+  if (value >= 40) return {grade:7,remark:"Ordinary Pass",passed:true};
+  if (value >= 35) return {grade:8,remark:"Ordinary Pass",passed:true};
 
   return {grade:9,remark:"Fail",passed:false};
 }
@@ -1130,9 +1130,9 @@ function getSeniorGrade(percentage) {
 function getJuniorGrade(percentage) {
   const value = Number(percentage);
 
-  if (value >= 75) return {grade:"A",remark:"Excellent / Distinction",passed:true};
-  if (value >= 60) return {grade:"B",remark:"Very Good",passed:true};
-  if (value >= 50) return {grade:"C",remark:"Good",passed:true};
+  if (value >= 85) return {grade:"A",remark:"Excellent / Distinction",passed:true};
+  if (value >= 70) return {grade:"B",remark:"Very Good",passed:true};
+  if (value >= 55) return {grade:"C",remark:"Good",passed:true};
   if (value >= 40) return {grade:"D",remark:"Average / Pass",passed:true};
 
   return {grade:"F",remark:"Fail",passed:false};

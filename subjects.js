@@ -997,52 +997,26 @@ function loadSubjectPapersIntoEditor(subject){
 
 function openAddSubjectModal(){
 
-    editingSubjectId =
-        null;
+    editingSubjectId = null;
 
+    $("subjectModalTitle").textContent = "Add Subject";
 
-    $("subjectModalTitle")
-        .textContent =
-        "Add Subject";
-
-
-    $("subjectForm")
-        .reset();
-
+    $("subjectForm").reset();
 
     $("subjectAssessmentType").value =
-    $("assessmentFilter").value || DEFAULT_ASSESSMENT;
-
-loadSubjectPapersIntoEditor(null);
-
-$("subjectMessage")
-        .className =
-        "modal-message";
-
+        $("assessmentFilter").value || DEFAULT_ASSESSMENT;
 
     paperCounter = 0;
 
+    clearSubjectMessage();
 
-    addPaper(
-        "Paper I",
-        100
-    );
+    loadSubjectPapersIntoEditor(null);
 
+    $("subjectModal").classList.add("open");
 
-    $("subjectModal")
-        .classList
-        .add("open");
+    $("subjectModal").setAttribute("aria-hidden", "false");
 
-
-    $("subjectModal")
-        .setAttribute(
-            "aria-hidden",
-            "false"
-        );
-
-
-    $("subjectName")
-        .focus();
+    $("subjectName").focus();
 
 }
 

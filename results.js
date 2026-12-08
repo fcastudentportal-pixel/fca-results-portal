@@ -389,6 +389,16 @@ async function loadInitialData() {
 
   renderClasses();
 }
+async function loadSubjectPapers() {
+  const { data, error } = await db
+    .from("subject_papers")
+    .select("*")
+    .order("paper_number", { ascending: true });
+
+  if (error) throw error;
+
+  allSubjectPapers = data || [];
+}
 
 async function loadClasses() {
   const { data, error } = await db

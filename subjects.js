@@ -1025,71 +1025,38 @@ function openAddSubjectModal(){
    OPEN EDIT MODAL
 ========================================================= */
 
-function openEditSubjectModal(
-    subjectId
-){
+function openEditSubjectModal(subjectId){
 
-    const subject =
-        subjects.find(
-            item =>
-                item.id ===
-                subjectId
-        );
-
+    const subject = subjects.find(
+        item => item.id === subjectId
+    );
 
     if(!subject){
-
         return;
-
     }
 
+    editingSubjectId = subjectId;
 
-    editingSubjectId =
-        subjectId;
+    $("subjectModalTitle").textContent = "Edit Subject";
 
+    $("subjectName").value = subject.subject_name;
 
-    $("subjectModalTitle")
-        .textContent =
-        "Edit Subject";
+    $("subjectFormNumber").value = subject.form_number;
 
-
-    $("subjectName")
-        .value =
-        subject.subject_name;
-
-
-    $("subjectFormNumber")
-        .value =
-        subject.form_number;
-
-
-    $("subjectSection")
-        .value =
-        subject.section;
-
+    $("subjectSection").value = subject.section;
 
     $("subjectAssessmentType").value =
-    $("assessmentFilter").value || DEFAULT_ASSESSMENT;
+        $("assessmentFilter").value || DEFAULT_ASSESSMENT;
 
-loadSubjectPapersIntoEditor(null);
+    clearSubjectMessage();
 
-clearSubjectMessage();
+    loadSubjectPapersIntoEditor(subject);
 
+    $("subjectModal").classList.add("open");
 
-    $("subjectModal")
-        .classList
-        .add("open");
+    $("subjectModal").setAttribute("aria-hidden", "false");
 
-
-    $("subjectModal")
-        .setAttribute(
-            "aria-hidden",
-            "false"
-        );
-
-
-    $("subjectName")
-        .focus();
+    $("subjectName").focus();
 
 }
 

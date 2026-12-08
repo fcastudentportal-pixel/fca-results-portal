@@ -384,6 +384,7 @@ async function loadInitialData() {
     loadClasses(),
     loadStudents(),
     loadSubjects(),
+    loadSubjectPapers(),
     loadResults()
   ]);
 

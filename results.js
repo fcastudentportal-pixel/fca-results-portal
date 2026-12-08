@@ -1148,22 +1148,22 @@ function getSubjectGrading(percentage, student) {
 
 
 
+
 function getPaperStructure(subject, student) {
   if (!subject || !student) return [];
 
   const subjectId = getDatabaseId(subject);
-  const formNumber = getEffectiveFormNumber(student);
 
   const normalize = value =>
     String(value || "").trim().toLowerCase();
 
-  // First filter by the exact subject AND form.
+  // Get configurations belonging to this exact subject.
+  // Form number is already determined by the subject record.
   const subjectConfigurations = allSubjectPapers.filter(paper =>
-    String(paper.subject_id) === String(subjectId) &&
-    Number(paper.form_number) === Number(formNumber)
+    String(paper.subject_id) === String(subjectId)
   );
 
-  // Then filter by the currently selected assessment.
+  // Get only papers for the selected assessment.
   const configuredPapers = subjectConfigurations
     .filter(paper =>
       normalize(paper.assessment_type) ===
@@ -1182,14 +1182,11 @@ function getPaperStructure(subject, student) {
     return configuredPapers;
   }
 
-  // Do not borrow papers from another assessment.
+  // Never use another assessment's paper configuration.
   if (subjectConfigurations.length > 0) {
     console.warn(
       "No paper configuration found:",
       getSubjectName(subject),
-      "Form:",
-      formNumber,
-      "Assessment:",
       selectedAssessmentType
     );
 
@@ -1207,10 +1204,11 @@ function getPaperStructure(subject, student) {
     return [{ name: "Paper I", max: 100 }];
   }
 
-  return Number(formNumber) >= 3
+  return getEffectiveFormNumber(student) >= 3
     ? structure.senior
     : structure.junior;
 }
+
 
 
 

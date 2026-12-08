@@ -125,7 +125,7 @@ try {
 } catch (error) {
   console.error("FCA Results initialization error:", error);
 
-  sihowGlobalMessage(
+  showGlobalMessage(
     getErrorMessage(error),
     "error"
   );

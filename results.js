@@ -75,6 +75,7 @@ let db = null;
 let allClasses = [];
 let allStudents = [];
 let allSubjects = [];
+let allSubjectPapers = [];
 let allResults = [];
 
 let selectedClass = null;

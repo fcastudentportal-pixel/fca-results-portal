@@ -1146,6 +1146,30 @@ function getSubjectGrading(percentage, student) {
 }
 
 function getPaperStructure(subject, student) {
+  if (!subject) return [];
+
+  // Read the exact paper configuration saved on the Subjects page.
+  const subjectId = getDatabaseId(subject);
+
+  const configuredPapers = allSubjectPapers
+    .filter(paper =>
+      String(paper.subject_id) === String(subjectId)
+    )
+    .sort((a, b) =>
+      Number(a.paper_number || 0) - Number(b.paper_number || 0)
+    )
+    .map((paper, index) => {
+      const max = Number(paper.max_marks);
+
+      return {
+        name: paper.paper_name || ("Paper " + romanNumber(index + 1)),
+        max: Number.isFinite(max) && max > 0 ? max : 100
+      };
+    });
+
+  if (configuredPapers.length) return configuredPapers;
+
+  // Legacy fallback for older subjects.
   const stored = extractStoredPapers(subject);
 
   if (stored.length) return stored;

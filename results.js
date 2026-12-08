@@ -1147,20 +1147,27 @@ function getSubjectGrading(percentage, student) {
 }
 
 
+
 function getPaperStructure(subject, student) {
-  if (!subject) return [];
+  if (!subject || !student) return [];
 
   const subjectId = getDatabaseId(subject);
+  const formNumber = getEffectiveFormNumber(student);
 
-  // Get all configurations belonging to this exact subject.
+  const normalize = value =>
+    String(value || "").trim().toLowerCase();
+
+  // First filter by the exact subject AND form.
   const subjectConfigurations = allSubjectPapers.filter(paper =>
-    String(paper.subject_id) === String(subjectId)
+    String(paper.subject_id) === String(subjectId) &&
+    Number(paper.form_number) === Number(formNumber)
   );
 
-  // Select only papers belonging to the currently selected assessment.
+  // Then filter by the currently selected assessment.
   const configuredPapers = subjectConfigurations
     .filter(paper =>
-      paper.assessment_type === selectedAssessmentType
+      normalize(paper.assessment_type) ===
+      normalize(selectedAssessmentType)
     )
     .sort((a, b) =>
       Number(a.paper_number || 0) -
@@ -1171,27 +1178,28 @@ function getPaperStructure(subject, student) {
       max: Number(paper.max_marks)
     }));
 
-  // Use the exact saved assessment configuration.
-  if (configuredPapers.length) {
+  if (configuredPapers.length > 0) {
     return configuredPapers;
   }
 
-  // If this subject has configurations but none for the
-  // selected assessment, do not use another assessment's papers.
-  if (subjectConfigurations.length) {
+  // Do not borrow papers from another assessment.
+  if (subjectConfigurations.length > 0) {
     console.warn(
-      "No papers configured for:",
+      "No paper configuration found:",
       getSubjectName(subject),
+      "Form:",
+      formNumber,
+      "Assessment:",
       selectedAssessmentType
     );
 
     return [];
   }
 
-  // Legacy fallback for subjects without saved paper configurations.
+  // Legacy fallback for subjects without saved configurations.
   const stored = extractStoredPapers(subject);
 
-  if (stored.length) return stored;
+  if (stored.length > 0) return stored;
 
   const structure = DEFAULT_PAPER_STRUCTURES[getSubjectName(subject)];
 
@@ -1199,10 +1207,11 @@ function getPaperStructure(subject, student) {
     return [{ name: "Paper I", max: 100 }];
   }
 
-  return getEffectiveFormNumber(student) >= 3
+  return Number(formNumber) >= 3
     ? structure.senior
     : structure.junior;
 }
+
 
 
 function extractStoredPapers(subject) {

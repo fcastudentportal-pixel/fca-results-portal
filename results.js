@@ -827,8 +827,8 @@ function renderEntryStudentInformation() {
 
   if (dom.gradingInformation) {
     dom.gradingInformation.textContent = form >= 3
-      ? "Senior grading: Grade 1 (85–100), Grade 2 (75–84), Grade 3 (65–74), Grade 4 (55–64), Grade 5 (50–54), Grade 6 (45–49), Grade 7 (45–49), Grade 8 (40–44), Grade 9 (0–39). English must be passed. At least six subjects must be passed."
-      : "Junior grading: A (75–100), B (60–74), C (50–59), D (40–49), F (0–39). Overall pass requires at least six passed subjects and English must be passed.";
+      ? "Senior grading: Grade 1 (90–100), Grade 2 (85–89), Grade 3 (75–84), Grade 4 (65–74), Grade 5 (55–64), Grade 6 (50–54), Grade 7 (40–49), Grade 8 (35–39), Grade 9 (0–34). English must be passed. At least six subjects must be passed."
+      : "Junior grading: A (85–100), B (70–84), C (55–69), D (40–54), F (0–39). Overall pass requires at least six passed subjects and English must be passed.";
   }
 }
 

@@ -616,9 +616,7 @@ async function refreshSelectedAssessment() {
 function renderClasses() {
   if (!dom.classesGrid) return;
 
-  dom.classesGrid.innerHTML = `
-    <div class="class-card">...</div>
-`;
+  dom.classesGrid.innerHTML = "";
 
   if (!allClasses.length) {
     dom.classesGrid.innerHTML = `

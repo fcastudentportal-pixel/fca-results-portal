@@ -191,6 +191,11 @@ function attachEvents() {
 
   document.getElementById("downloadPdfBtn")
     ?.addEventListener("click", downloadResult);
+  document.getElementById("printResultBtn")
+  ?.addEventListener("click", printResult);
+
+document.getElementById("emailSummaryBtn")
+  ?.addEventListener("click", emailResultSummary);
 
   dom.releaseResultsBtn?.addEventListener(
     "click",

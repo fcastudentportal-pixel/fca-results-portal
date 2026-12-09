@@ -697,7 +697,13 @@ function renderStudents() {
 
   if (!selectedClass) return;
 
-  const students = getStudentsForClass(selectedClass);
+  const students = getStudentsForClass(selectedClass).slice().sort((a, b) =>
+  getStudentName(a).localeCompare(
+    getStudentName(b),
+    undefined,
+    { sensitivity: "base" }
+  )
+);
 
   if (!students.length) {
     dom.studentsGrid.innerHTML = `

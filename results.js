@@ -2477,7 +2477,456 @@ function downloadResult() {
       restore();
       showGlobalMessage("Could not create the PDF.", "error");
     });
+  
 }
+
+/* =========================================================
+   OFFICIAL RESULT DETAILS, PRINT AND EMAIL
+========================================================= */
+
+function ensureOfficialResultElements() {
+  const result = document.getElementById("printableResult");
+
+  if (!result) return;
+
+  // Create or locate the result action buttons.
+  let actions = result.querySelector(".results-actions");
+
+  if (!actions) {
+    actions = document.createElement("div");
+    actions.className = "results-actions";
+    result.appendChild(actions);
+  }
+
+  let downloadButton = document.getElementById("downloadPdfBtn");
+
+  if (!downloadButton) {
+    downloadButton = document.createElement("button");
+    downloadButton.id = "downloadPdfBtn";
+    downloadButton.type = "button";
+    downloadButton.textContent = "Download PDF";
+    downloadButton.className = "primary-button";
+    downloadButton.addEventListener("click", downloadResult);
+    actions.appendChild(downloadButton);
+  } else if (!actions.contains(downloadButton)) {
+    actions.appendChild(downloadButton);
+  }
+
+  // Print button.
+  let printButton = document.getElementById("printResultBtn");
+
+  if (!printButton) {
+    printButton = document.createElement("button");
+    printButton.id = "printResultBtn";
+    printButton.type = "button";
+    printButton.textContent = "Print Result";
+    printButton.className = "secondary-button";
+    printButton.addEventListener("click", printResult);
+  }
+
+  if (!actions.contains(printButton)) {
+    actions.appendChild(printButton);
+  }
+
+  // Email button.
+  let emailButton = document.getElementById("emailSummaryBtn");
+
+  if (!emailButton) {
+    emailButton = document.createElement("button");
+    emailButton.id = "emailSummaryBtn";
+    emailButton.type = "button";
+    emailButton.textContent = "Email Summary";
+    emailButton.className = "secondary-button";
+    emailButton.addEventListener("click", emailResultSummary);
+  }
+
+  if (!actions.contains(emailButton)) {
+    actions.appendChild(emailButton);
+  }
+
+  // Academic information below the produced results.
+  let metadata = document.getElementById("fcaOfficialResultMeta");
+
+  if (!metadata) {
+    metadata = document.createElement("section");
+    metadata.id = "fcaOfficialResultMeta";
+    result.appendChild(metadata);
+  }
+
+  const termNumber = Number(
+    String(selectedTerm).replace(/\D/g, "")
+  );
+
+  const assessmentStatus = releaseStatusAvailable
+    ? (resultsAreReleased ? "Released" : "Not Released")
+    : "Unable to verify";
+
+  metadata.innerHTML = `
+    <div class="fca-result-meta-heading">
+      OFFICIAL ASSESSMENT INFORMATION
+    </div>
+
+    <div class="fca-result-meta-grid">
+      <div>
+        <span>Academic Year</span>
+        <strong>${escapeHtml(selectedAcademicYear)}</strong>
+      </div>
+
+      <div>
+        <span>Term Number</span>
+        <strong>${Number.isFinite(termNumber) && termNumber > 0
+          ? termNumber
+          : "—"}</strong>
+      </div>
+
+      <div>
+        <span>Assessment Type</span>
+        <strong>${escapeHtml(selectedAssessmentType)}</strong>
+      </div>
+
+      <div>
+        <span>Assessment Status</span>
+        <strong class="${
+          resultsAreReleased ? "fca-status-released" : "fca-status-pending"
+        }">
+          ${escapeHtml(assessmentStatus)}
+        </strong>
+      </div>
+    </div>
+  `;
+
+  // Official school footer.
+  let footer = document.getElementById("fcaOfficialResultFooter");
+
+  if (!footer) {
+    footer = document.createElement("footer");
+    footer.id = "fcaOfficialResultFooter";
+    result.appendChild(footer);
+  }
+
+  footer.innerHTML = `
+    <div class="fca-footer-school">
+      FIRST CLASS ACADEMY
+    </div>
+
+    <div class="fca-footer-motto">
+      SKILLS KNOWLEDGE INNOVATION
+    </div>
+
+    <div class="fca-footer-line"></div>
+
+    <p>
+      OFFICIAL STUDENT RESULTS
+    </p>
+
+    <small>
+      This document represents the academic results recorded
+      by First Class Academy for the assessment indicated above.
+    </small>
+
+    <small class="fca-footer-warning">
+      Any alteration or unauthorised reproduction of this
+      document is not permitted.
+    </small>
+  `;
+
+  addOfficialResultStyles();
+}
+
+/* =========================================================
+   PRINT RESULT
+========================================================= */
+
+function printResult() {
+  const result = document.getElementById("printableResult");
+
+  if (!result) {
+    showGlobalMessage(
+      "Printable results section was not found.",
+      "error"
+    );
+    return;
+  }
+
+  ensureOfficialResultElements();
+
+  window.print();
+}
+
+/* =========================================================
+   EMAIL RESULT SUMMARY
+========================================================= */
+
+function emailResultSummary() {
+  if (!selectedStudent) {
+    showGlobalMessage("No student has been selected.", "error");
+    return;
+  }
+
+  const studentName = getStudentName(selectedStudent);
+  const studentId = getStudentId(selectedStudent);
+  const className = getClassName(selectedClass);
+
+  const overallResult =
+    document.getElementById("overallResult")?.textContent.trim() ||
+    "Not available";
+
+  const overallDetails =
+    document.getElementById("overallResultDetails")?.textContent.trim() ||
+    "";
+
+  const position =
+    document.getElementById("studentPosition")?.textContent.trim() ||
+    "Not available";
+
+  const rows = Array.from(
+    document.querySelectorAll("#overallResultsBody tr")
+  );
+
+  const subjectLines = rows.map(row => {
+    const cells = Array.from(row.querySelectorAll("td"));
+
+    if (cells.length < 6) return "";
+
+    return [
+      cells[1].textContent.trim(),
+      "Mark: " + cells[2].textContent.trim(),
+      "Position: " + cells[3].textContent.trim(),
+      "Grade: " + cells[4].textContent.trim(),
+      "Remark: " + cells[5].textContent.trim()
+    ].join(" | ");
+  }).filter(Boolean);
+
+  const releaseStatus = !releaseStatusAvailable
+    ? "Unable to verify"
+    : resultsAreReleased
+      ? "Released"
+      : "Not Released";
+
+  const subjectSummary = subjectLines.length
+    ? subjectLines.join("\n")
+    : "No subject results are available.";
+
+  const emailSubject =
+    "FCA Academic Results - " + studentName;
+
+  const emailBody = `
+FIRST CLASS ACADEMY
+SKILLS KNOWLEDGE INNOVATION
+
+STUDENT RESULTS SUMMARY
+
+Student Name: ${studentName}
+Student ID: ${studentId}
+Class: ${className}
+
+ACADEMIC INFORMATION
+Academic Year: ${selectedAcademicYear}
+Term Number: ${String(selectedTerm).replace(/\D/g, "")}
+Assessment Type: ${selectedAssessmentType}
+Assessment Status: ${releaseStatus}
+
+SUBJECT RESULTS
+${subjectSummary}
+
+OVERALL RESULT
+${overallResult}
+${overallDetails}
+
+Class Position: ${position}
+
+OFFICIAL NOTICE
+This summary reflects the results recorded in the
+First Class Academy Results Management System.
+
+FIRST CLASS ACADEMY
+SKILLS KNOWLEDGE INNOVATION
+  `.trim();
+
+  const mailto =
+    "mailto:?subject=" +
+    encodeURIComponent(emailSubject) +
+    "&body=" +
+    encodeURIComponent(emailBody);
+
+  window.location.href = mailto;
+}
+
+/* =========================================================
+   OFFICIAL RESULT STYLES
+========================================================= */
+
+function addOfficialResultStyles() {
+  if (document.getElementById("fcaOfficialResultStyles")) return;
+
+  const style = document.createElement("style");
+  style.id = "fcaOfficialResultStyles";
+
+  style.textContent = `
+    #fcaOfficialResultMeta {
+      margin-top: 25px;
+      padding: 16px;
+      border: 1px solid #d8c9cc;
+      border-radius: 8px;
+      background: #fff;
+      color: #222;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .fca-result-meta-heading {
+      margin-bottom: 14px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #3e0714;
+    }
+
+    .fca-result-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .fca-result-meta-grid > div {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 9px;
+      background: #f8f5f5;
+      border-radius: 5px;
+    }
+
+    .fca-result-meta-grid span {
+      font-size: 11px;
+      color: #666;
+    }
+
+    .fca-result-meta-grid strong {
+      font-size: 13px;
+      color: #222;
+    }
+
+    .fca-result-meta-grid .fca-status-released {
+      color: #14733d;
+    }
+
+    .fca-result-meta-grid .fca-status-pending {
+      color: #8a4b00;
+    }
+
+    #fcaOfficialResultFooter {
+      margin-top: 25px;
+      padding: 20px 12px;
+      text-align: center;
+      border-top: 2px solid #3e0714;
+      color: #333;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .fca-footer-school {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      color: #3e0714;
+    }
+
+    .fca-footer-motto {
+      margin-top: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .fca-footer-line {
+      width: 65px;
+      height: 2px;
+      margin: 13px auto;
+      background: #3e0714;
+    }
+
+    #fcaOfficialResultFooter p {
+      margin: 8px 0;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    #fcaOfficialResultFooter small {
+      display: block;
+      margin-top: 5px;
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    #fcaOfficialResultFooter .fca-footer-warning {
+      font-style: italic;
+    }
+
+    .results-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .fca-result-meta-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .results-actions button {
+        width: 100%;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+
+      body * {
+        visibility: hidden !important;
+      }
+
+      #printableResult,
+      #printableResult * {
+        visibility: visible !important;
+      }
+
+      #printableResult {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+        color: #000 !important;
+      }
+
+      #printableResult .results-actions {
+        display: none !important;
+      }
+
+      #fcaOfficialResultMeta,
+      #fcaOfficialResultFooter {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      #printableResult tr {
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+    }
+  `;
+
+  document.head.appendChild(style);
+}
+
 
 /* =========================================================
    HELPERS

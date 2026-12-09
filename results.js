@@ -1637,6 +1637,7 @@ function renderOverallSummary(overall) {
 
 function renderOverallResults() {
   if (!selectedStudent) return;
+  ensureOfficialResultElements();
 
   const subjects = getSubjectsForStudent(selectedStudent);
 

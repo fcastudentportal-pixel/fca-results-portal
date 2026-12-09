@@ -1759,8 +1759,9 @@ function renderOverallResults() {
 
   const overall = calculateOverall(resultRows, selectedStudent);
 
-  renderOverallSummary(overall);
-  renderStudentPosition();
+renderOverallSummary(overall);
+renderStudentPosition();
+ensureOfficialResultElements();
 }
 
 /* =========================================================

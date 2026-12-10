@@ -1,7 +1,14 @@
+
+/* =====================================================
+   FIRST CLASS ACADEMY — STUDENT RESULTS PORTAL
+   CLEAN LOGIN AND RESULTS SEARCH STYLING
+===================================================== */
+
 /* RESET */
 * {
   box-sizing: border-box;
 }
+
 /* THEME */
 :root {
   --maroon: #650d22;
@@ -10,11 +17,16 @@
   --bg: #f4f2ee;
   --text: #1d2430;
   --muted: #6c7480;
-  --line: #e5e0d9;
+  --line: #d5d5d5;
   --green: #18794e;
   --red: #b42318;
 }
+
 /* GENERAL */
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   font-family: Arial, Helvetica, sans-serif;
@@ -22,12 +34,18 @@ body {
   color: var(--text);
   line-height: 1.5;
 }
+
 .hidden {
   display: none !important;
 }
+
 /* HEADER */
 .topbar {
-  background: linear-gradient(120deg, var(--dark), var(--maroon));
+  background: linear-gradient(
+    120deg,
+    var(--dark),
+    var(--maroon)
+  );
   color: #fff;
   padding: 26px max(4%, calc((100% - 1120px) / 2));
   display: flex;
@@ -35,6 +53,7 @@ body {
   gap: 20px;
   border-bottom: 5px solid var(--gold);
 }
+
 .admin-logo {
   width: 82px;
   height: 82px;
@@ -45,87 +64,128 @@ body {
   overflow: hidden;
   background: #fff;
 }
-.admin-logo img,
-.report-logo {
+
+.admin-logo img {
   width: 100%;
   height: 100%;
   object-fit: contain;
   display: block;
 }
+
 .topbar h1 {
   font: 700 clamp(22px, 3.2vw, 38px) / 1.15 Georgia, serif;
   margin: 7px 0;
 }
+
 .topbar p {
   margin: 0;
   color: #f0e4e6;
   font-size: 12px;
   letter-spacing: 2px;
 }
+
 .eyebrow {
   font-size: 11px;
   letter-spacing: 3px;
   font-weight: 800;
   color: var(--gold);
 }
+
 /* MAIN CONTAINER */
 .container {
   width: min(1120px, 92%);
   margin: 32px auto 44px;
 }
-/* CARDS */
-.card,
-.report-card {
+
+/* LOGIN CARD */
+.card {
   background: #fff;
   border: 1px solid #e1dcd5;
-  border-radius: 16px;
+  border-radius: 18px;
   box-shadow: 0 12px 32px #24130d0b;
 }
-/* LOGIN */
+
 .login-card {
   max-width: 650px;
   margin: 40px auto;
-  padding: clamp(22px, 4vw, 38px);
+  padding: clamp(24px, 4vw, 40px);
 }
+
 .login-card h2 {
   font: 700 30px Georgia, serif;
-  margin: 8px 0;
+  margin: 8px 0 18px;
+  color: var(--text);
 }
+
 .muted {
   color: var(--muted);
+  margin-bottom: 28px;
 }
-/* FORM LABELS */
-label {
+
+/* FORM */
+#studentLoginForm {
+  width: 100%;
+}
+
+#studentLoginForm label {
   display: block;
   font-weight: 700;
   font-size: 14px;
-  margin: 17px 0;
-}
-/* INPUTS */
-input {
-  display: block;
-  width: 100%;
-  margin-top: 8px;
-  padding: 14px;
-  border: 1px solid #c9cdd3;
-  border-radius: 9px;
-  font: 16px Arial, sans-serif;
-  background: #fff;
+  margin: 20px 0;
   color: var(--text);
 }
-input:focus {
-  outline: 3px solid #d5b15a55;
-  border-color: var(--gold);
+
+/* INPUTS AND DROPDOWNS */
+#studentLoginForm input,
+#studentLoginForm select {
+  display: block;
+  width: 100%;
+  height: 58px;
+  margin-top: 9px;
+  padding: 0 15px;
+  border: 1px solid #c9cdd3;
+  border-radius: 10px;
+  font: 16px Arial, sans-serif;
+  background-color: #fff;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
+
+#studentLoginForm input::placeholder {
+  color: #858585;
+  opacity: 1;
+}
+
+#studentLoginForm select {
+  cursor: pointer;
+  font-weight: 600;
+  padding-right: 40px;
+}
+
+#studentLoginForm input:focus,
+#studentLoginForm select:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px #d5b15a33;
+}
+
+/* SELECTION FIELD SPACING */
+#studentLoginForm .selection-label {
+  margin-top: 30px;
+  margin-bottom: 30px;
+}
+
 /* PASSWORD FIELD */
 #studentLoginForm .password-field {
   position: relative;
   width: 100%;
 }
+
 #studentLoginForm .password-field input {
   width: 100%;
-  padding-right: 52px;
+  padding-right: 55px;
 }
+
 /* PASSWORD VISIBILITY BUTTON */
 #studentLoginForm .password-toggle {
   position: absolute;
@@ -147,14 +207,17 @@ input:focus {
   cursor: pointer;
   z-index: 5;
 }
+
 #studentLoginForm .password-toggle:hover {
   background: #f4f2ee;
   color: var(--dark);
 }
+
 #studentLoginForm .password-toggle:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 1px;
 }
+
 #studentLoginForm .password-toggle .eye-icon {
   display: none;
   width: 22px;
@@ -162,18 +225,23 @@ input:focus {
   flex-shrink: 0;
   pointer-events: none;
 }
+
 #studentLoginForm .password-toggle .eye-open {
   display: block;
 }
+
 #studentLoginForm .password-toggle .eye-closed {
   display: none;
 }
+
 #studentLoginForm .password-toggle.is-visible .eye-open {
   display: none;
 }
+
 #studentLoginForm .password-toggle.is-visible .eye-closed {
   display: block;
 }
+
 /* BUTTONS */
 button {
   border: 0;
@@ -183,35 +251,62 @@ button {
   font-weight: 700;
   cursor: pointer;
 }
+
 button:disabled {
   opacity: 0.65;
   cursor: wait;
 }
+
 .primary {
   background: var(--maroon);
   color: #fff;
 }
+
 .primary:hover {
   background: var(--dark);
 }
+
 .secondary {
   background: #eeeae5;
   color: #2d2930;
 }
+
 .secondary:hover {
   background: #e3ded7;
 }
-/* LOGIN FORM BUTTONS */
-#studentLoginForm button {
+
+/* VIEW RESULTS BUTTON */
+#studentLoginForm button[type="submit"] {
+  display: block;
   width: 100%;
-  padding: 14px;
+  min-height: 58px;
+  margin-top: 30px;
+  padding: 15px;
+  border-radius: 11px;
+  background: var(--maroon);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  transition: background 0.2s, transform 0.2s;
 }
+
+#studentLoginForm button[type="submit"]:hover {
+  background: var(--dark);
+}
+
+#studentLoginForm button[type="submit"]:active {
+  transform: scale(0.99);
+}
+
+/* KEEP PASSWORD BUTTON SEPARATE FROM SUBMIT BUTTON */
 #studentLoginForm .password-toggle {
   width: 40px;
   min-width: 40px;
   height: 40px;
+  margin: 0;
   padding: 8px;
 }
+
 /* MESSAGES */
 .security-note {
   font-size: 12px;
@@ -219,16 +314,24 @@ button:disabled {
   text-align: center;
   margin-top: 18px;
 }
+
 #fcaMessage {
   margin-top: 15px;
   padding: 12px 14px;
   border-radius: 9px;
   font-size: 14px;
 }
+
 #fcaMessage.error {
   background: #fdebec;
   color: #9d1c32;
 }
+
+#fcaMessage.success {
+  background: #e8f5ee;
+  color: var(--green);
+}
+
 /* PAGE FOOTER */
 footer {
   text-align: center;
@@ -236,76 +339,115 @@ footer {
   color: #737078;
   font-size: 12px;
 }
+
+/* TABLET RESPONSIVENESS */
+@media (max-width: 900px) {
+  .container {
+    width: 94%;
+  }
+
+  .login-card {
+    max-width: 650px;
+  }
+}
+
 /* MOBILE RESPONSIVENESS */
 @media (max-width: 700px) {
   .topbar {
     padding: 18px 4%;
     gap: 12px;
   }
+
   .admin-logo {
     width: 56px;
     height: 56px;
     flex-basis: 56px;
   }
+
   .topbar h1 {
     font-size: 21px;
   }
+
   .topbar p {
     font-size: 9px;
     letter-spacing: 1px;
   }
+
   .eyebrow {
     font-size: 9px;
     letter-spacing: 2px;
   }
+
   .container {
     width: 94%;
     margin: 22px auto 32px;
   }
+
   .login-card {
+    width: 100%;
     margin: 18px auto;
-    padding: 22px;
+    padding: 24px 20px;
+    border-radius: 16px;
   }
+
   .login-card h2 {
-    font-size: 26px;
+    font-size: 27px;
   }
-  .report-card {
-    padding: 15px 11px;
+
+  .muted {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 25px;
   }
-  .report-heading {
+
+  #studentLoginForm label {
+    font-size: 14px;
+    margin: 19px 0;
+  }
+
+  #studentLoginForm input,
+  #studentLoginForm select {
+    height: 56px;
+    font-size: 16px;
+  }
+
+  #studentLoginForm .selection-label {
+    margin-top: 29px;
+    margin-bottom: 29px;
+  }
+
+  #studentLoginForm button[type="submit"] {
+    min-height: 58px;
+    margin-top: 28px;
+    font-size: 16px;
+  }
+}
+
+/* SMALL MOBILE SCREENS */
+@media (max-width: 380px) {
+  .topbar {
     gap: 9px;
   }
-  .report-logo {
-    width: 44px;
-    height: 44px;
-    flex-basis: 44px;
+
+  .admin-logo {
+    width: 48px;
+    height: 48px;
+    flex-basis: 48px;
   }
-  .report-heading h2 {
+
+  .topbar h1 {
     font-size: 17px;
   }
-  .report-heading p {
+
+  .topbar p {
     font-size: 8px;
-    letter-spacing: 0.5px;
   }
-  .report-year {
-    font-size: 9px;
-    padding: 4px;
+
+  .login-card {
+    padding: 21px 16px;
   }
-  .summary-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 13px 10px;
-  }
-  .student-identity h3 {
-    font-size: 20px;
-  }
-  .section-title-row {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-  .overall-panel {
-    padding: 13px;
-  }
-  .portal-actions button {
-    flex: 1;
+
+  .login-card h2 {
+    font-size: 24px;
   }
 }

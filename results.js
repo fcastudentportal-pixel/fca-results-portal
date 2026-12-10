@@ -2485,56 +2485,43 @@ function downloadResult() {
 ========================================================= */
 
 
+
 function ensureOfficialResultElements() {
-  const result = document.getElementById("printableResult");
-  if (!result) return;
+  // Update the academic information already present in results.html.
+  const academicYear = document.getElementById("resultAcademicYear");
+  const term = document.getElementById("resultTerm");
+  const assessment = document.getElementById("resultAssessment");
 
-  // =======================================================
-  // ACADEMIC INFORMATION
-  // =======================================================
-
-  let metadata = document.getElementById("fcaOfficialResultMeta");
-
-  if (!metadata) {
-    metadata = document.createElement("section");
-    metadata.id = "fcaOfficialResultMeta";
+  if (academicYear) {
+    academicYear.textContent = selectedAcademicYear;
   }
 
-  metadata.innerHTML = `
-    <div class="fca-result-meta-grid">
-      <div>
-        <span>ACADEMIC YEAR</span>
-        <strong>${escapeHtml(selectedAcademicYear)}</strong>
-      </div>
-
-      <div>
-        <span>TERM</span>
-        <strong>${escapeHtml(selectedTerm)}</strong>
-      </div>
-
-      <div>
-        <span>ASSESSMENT</span>
-        <strong>${escapeHtml(selectedAssessmentType)}</strong>
-      </div>
-    </div>
-  `;
-
-  // Place academic information immediately after
-  // Full Name, Student ID and Class, before Gender.
-  if (dom.studentGender) {
-    const genderContainer = dom.studentGender.parentElement;
-
-    if (genderContainer && genderContainer.parentElement) {
-      genderContainer.parentElement.insertBefore(
-        metadata,
-        genderContainer
-      );
-    } else {
-      result.insertBefore(metadata, result.firstChild);
-    }
-  } else {
-    result.insertBefore(metadata, result.firstChild);
+  if (term) {
+    term.textContent = selectedTerm;
   }
+
+  if (assessment) {
+    assessment.textContent = selectedAssessmentType;
+  }
+
+  // Keep the existing official footer in results.html.
+  // Do not create another footer.
+
+  // Keep the existing four buttons in results.html.
+  // Do not create another button container.
+
+  // Connect the existing Back to Students button.
+  const backButton = document.getElementById("overallBackBtn");
+
+  if (backButton && backButton.dataset.fcaBound !== "true") {
+    backButton.addEventListener("click", showStudents);
+    backButton.dataset.fcaBound = "true";
+  }
+
+  // Preserve the existing result styling and print styles.
+  addOfficialResultStyles();
+}
+
 
   // =======================================================
   // OFFICIAL SCHOOL FOOTER

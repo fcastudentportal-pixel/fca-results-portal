@@ -1,20 +1,13 @@
-
 "use strict";
-
 /* =========================================================
    FIRST CLASS ACADEMY — RESULTS MANAGEMENT
    CLASS → STUDENTS → ENTER RESULTS → OVERALL RESULTS
-
-   One general results release control.
-   Assessment selectors remain independent.
 ========================================================= */
-
 const SUBJECTS_FALLBACK = [
   "Agriculture", "Bible Knowledge", "Biology", "Chemistry",
   "Chichewa", "English", "Geography", "History", "Life Skills",
   "Mathematics", "Physics", "Social Studies"
 ];
-
 const DEFAULT_PAPER_STRUCTURES = {
   English: {
     junior: [{name:"Paper I",max:50},{name:"Paper II",max:50}],
@@ -65,11 +58,9 @@ const DEFAULT_PAPER_STRUCTURES = {
     senior: [{name:"Paper I",max:50},{name:"Paper II",max:100}]
   }
 };
-
 /* =========================================================
    GLOBAL VARIABLES
 ========================================================= */
-
 let db = null;
 
 let allClasses = [];
@@ -103,11 +94,9 @@ const ASSESSMENT_TYPES = [
 const TERMS = ["Term 1", "Term 2", "Term 3"];
 
 document.addEventListener("DOMContentLoaded", init);
-
 /* =========================================================
    INITIALIZATION
 ========================================================= */
-
 async function init() {
   cacheDom();
 
@@ -152,11 +141,9 @@ function cacheDom() {
     dom[id] = document.getElementById(id);
   });
 }
-
 /* =========================================================
    EVENTS
 ========================================================= */
-
 function attachEvents() {
   document.getElementById("backToClassesBtn")
     ?.addEventListener("click", showClasses);
@@ -216,11 +203,9 @@ function showResultsEntry() {
   dom.resultsEntrySection?.classList.remove("hidden");
   dom.addResultsBtn?.classList.add("hidden");
 }
-
 /* =========================================================
    GENERAL RESULTS RELEASE
 ========================================================= */
-
 async function callReleaseFunction(releaseValue) {
   const { data, error } = await db.rpc(
     "fca_admin_set_results_release",
@@ -378,11 +363,9 @@ async function toggleResultsRelease() {
     renderReleaseStatus();
   }
 }
-
 /* =========================================================
    LOAD DATA
 ========================================================= */
-
 async function loadInitialData() {
   // Load independent tables together to reduce waiting time.
   await Promise.all([
@@ -392,7 +375,6 @@ async function loadInitialData() {
     loadSubjectPapers(),
     loadResults()
   ]);
-
   renderClasses();
 }
 async function loadSubjectPapers() {
@@ -458,12 +440,9 @@ async function loadResults() {
 
   allResults = data || [];
 }
-
 /* =========================================================
    ASSESSMENT SELECTORS
-   No separate assessment release button or panel.
 ========================================================= */
-
 function createAssessmentControls() {
   const mainView = document.getElementById("classesView");
 
@@ -625,11 +604,9 @@ async function refreshSelectedAssessment() {
     }
   }
 }
-
 /* =========================================================
    RENDER CLASSES
 ========================================================= */
-
 function renderClasses() {
   if (!dom.classesGrid) return;
 
@@ -690,11 +667,9 @@ function openClass(classItem) {
   renderStudents();
   showView("students");
 }
-
 /* =========================================================
    RENDER STUDENTS
 ========================================================= */
-
 function renderStudents() {
   if (!dom.studentsGrid) return;
 
@@ -773,11 +748,9 @@ function renderStudents() {
     dom.studentsGrid.appendChild(card);
   });
 }
-
 /* =========================================================
    STUDENT ENTRY
 ========================================================= */
-
 async function openStudentEntry(student) {
   selectedStudent = student;
 
@@ -873,11 +846,9 @@ async function loadStudentResults() {
     )
   ).concat(currentStudentResults);
 }
-
 /* =========================================================
    RENDER RESULT ENTRY
 ========================================================= */
-
 function renderResultEntry() {
   const subjects = getSubjectsForStudent(selectedStudent);
 
@@ -1087,7 +1058,6 @@ function updateSubjectRow(row, papers, inputs, elements) {
       ? (grading.passed ? "status-pass" : "status-fail")
       : "status-empty");
 }
-
 /* =========================================================
    SUBJECT PERCENTAGE AND GRADING
 ========================================================= */
@@ -1220,9 +1190,6 @@ function getPaperStructure(subject, student) {
     : structure.junior;
 }
 
-
-
-
 function extractStoredPapers(subject) {
   if (!subject) return [];
 
@@ -1344,11 +1311,9 @@ function getExistingPaperValues(result, papers) {
 
   return papers.map(() => "");
 }
-
 /* =========================================================
    STUDENT SUBJECT ASSIGNMENTS
 ========================================================= */
-
 function getSubjectsForStudent(student) {
   if (!student) return [];
 
@@ -2617,8 +2582,6 @@ function ensureOfficialResultElements() {
 
   addOfficialResultStyles();
 }
-
-
 /* =========================================================
    PRINT RESULT
 ========================================================= */

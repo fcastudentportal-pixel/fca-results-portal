@@ -16,7 +16,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const $ = id => document.getElementById(id);
 
   const loginView = $("loginView");
-  const portalView = $("portalView");
   const form = $("studentLoginForm");
   const idInput = $("studentId");
   const passInput = $("studentPassword");
@@ -24,24 +23,54 @@ document.addEventListener("DOMContentLoaded", () => {
   const togglePassword = $("togglePassword");
 
   const SESSION_KEY = "fca_logged_in_student_id";
-  const currentYear = new Date().getFullYear();
 
-  const TERMS = ["Term 1", "Term 2", "Term 3"];
+  const FIRST_YEAR = 2026;
+  const currentYear = Math.max(
+    FIRST_YEAR,
+    new Date().getFullYear()
+  );
+
+  const TERMS = [
+    "Term 1",
+    "Term 2",
+    "Term 3"
+  ];
 
   const ASSESSMENT_TYPES = [
-    "Continuous Assessment",
+    "End-of-Term",
     "Mid-Term",
-    "End-of-Term"
+    "Continuous Assessment"
   ];
+
+  let portalView = $("portalView");
+
+  /* =========================================================
+     CREATE RESULTS VIEW IF MISSING
+  ========================================================= */
+
+  if (!portalView && loginView) {
+
+    portalView = document.createElement("section");
+    portalView.id = "portalView";
+    portalView.className = "hidden";
+
+    loginView.insertAdjacentElement(
+      "afterend",
+      portalView
+    );
+
+  }
 
   /* =========================================================
      MESSAGES
   ========================================================= */
 
   function message(text, type = "error") {
+
     let box = $("fcaMessage");
 
     if (!box) {
+
       box = document.createElement("div");
       box.id = "fcaMessage";
       box.setAttribute("role", "status");
@@ -49,10 +78,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
       (form || loginView || document.body)
         .appendChild(box);
+
     }
 
     box.className = type;
     box.textContent = text;
+
   }
 
   function clearMessage() {
@@ -64,8 +95,10 @@ document.addEventListener("DOMContentLoaded", () => {
   ========================================================= */
 
   function showPortal(show) {
+
     loginView?.classList.toggle("hidden", show);
     portalView?.classList.toggle("hidden", !show);
+
   }
 
   /* =========================================================
@@ -100,116 +133,72 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =========================================================
-     ASSESSMENT CONTROLS
+     ACADEMIC YEAR, TERM AND ASSESSMENT
   ========================================================= */
 
-  function ensureAssessmentControls() {
+  function populateSelect(id, values, defaultValue) {
 
-    if (!form) return;
+    const select = $(id);
 
-    let host = $("assessmentControls");
-
-    if (!host) {
-
-      host = document.createElement("div");
-      host.id = "assessmentControls";
-
-      host.style.cssText =
-        "display:grid;gap:10px;margin:12px 0;text-align:left;";
-
-      const passwordLabel = passInput?.closest("label");
-
-      if (passwordLabel) {
-        passwordLabel.insertAdjacentElement(
-          "afterend",
-          host
-        );
-      } else if (submit) {
-        form.insertBefore(host, submit);
-      } else {
-        form.appendChild(host);
-      }
-
+    if (!select) {
+      throw new Error(
+        `The ${id} dropdown is missing from index.html.`
+      );
     }
 
-    const definitions = [
+    const previousValue = select.value;
 
-      {
-        id: "academicYear",
-        label: "Academic Year",
-        values: Array.from(
-          { length: Math.max(1, currentYear - 2020 + 1) },
-          (_, index) => String(currentYear - index)
-        ),
-        defaultValue: String(currentYear)
-      },
+    select.replaceChildren();
 
-      {
-        id: "assessmentTerm",
-        label: "Term",
-        values: TERMS,
-        defaultValue: "Term 1"
-      },
+    values.forEach(value => {
 
-      {
-        id: "assessmentType",
-        label: "Assessment",
-        values: ASSESSMENT_TYPES,
-        defaultValue: "Continuous Assessment"
-      }
+      const option = document.createElement("option");
 
-    ];
+      option.value = String(value);
+      option.textContent = String(value);
 
-    for (const definition of definitions) {
+      select.appendChild(option);
 
-      let select = $(definition.id);
+    });
 
-      if (!select) {
+    select.value = values.includes(previousValue)
+      ? previousValue
+      : String(defaultValue);
 
-        const wrapper = document.createElement("label");
+    select.required = true;
 
-        wrapper.style.cssText =
-          "display:grid;gap:5px;font-weight:600;";
+  }
 
-        wrapper.htmlFor = definition.id;
+  function setupAssessmentControls() {
 
-        wrapper.appendChild(
-          document.createTextNode(definition.label)
-        );
+    const years = [];
 
-        select = document.createElement("select");
-
-        select.id = definition.id;
-        select.name = definition.id;
-        select.required = true;
-
-        select.style.cssText =
-          "width:100%;padding:10px;border:1px solid #ccc;" +
-          "border-radius:6px;font:inherit;background:white;";
-
-        wrapper.appendChild(select);
-        host.appendChild(wrapper);
-
-      }
-
-      const existingValue = select.value;
-
-      select.replaceChildren();
-
-      definition.values.forEach(value => {
-        select.add(new Option(value, value));
-      });
-
-      select.value = definition.values.includes(existingValue)
-        ? existingValue
-        : definition.defaultValue;
-
+    for (let year = FIRST_YEAR; year <= currentYear; year++) {
+      years.push(String(year));
     }
+
+    populateSelect(
+      "academicYear",
+      years,
+      String(FIRST_YEAR)
+    );
+
+    populateSelect(
+      "assessmentTerm",
+      TERMS,
+      "Term 1"
+    );
+
+    populateSelect(
+      "assessmentType",
+      ASSESSMENT_TYPES,
+      "End-of-Term"
+    );
 
   }
 
   /* =========================================================
-     SELECTED ASSESSMENT
+     GET SELECTED ASSESSMENT
   ========================================================= */
 
   function getSelection() {
@@ -220,18 +209,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (
       !Number.isInteger(year) ||
-      year < 2020 ||
+      year < FIRST_YEAR ||
       year > currentYear
     ) {
-      throw new Error("Please select a valid academic year.");
+      throw new Error(
+        "Please select a valid academic year."
+      );
     }
 
     if (!TERMS.includes(term)) {
-      throw new Error("Please select a valid term.");
+      throw new Error(
+        "Please select a valid term."
+      );
     }
 
     if (!ASSESSMENT_TYPES.includes(assessmentType)) {
-      throw new Error("Please select a valid assessment.");
+      throw new Error(
+        "Please select a valid assessment."
+      );
     }
 
     return {
@@ -266,8 +261,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-    if (!payload || typeof payload !== "object" ||
-        Array.isArray(payload)) {
+    if (
+      !payload ||
+      typeof payload !== "object" ||
+      Array.isArray(payload)
+    ) {
 
       throw new Error(
         "No valid results response was received."
@@ -276,6 +274,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     return payload;
+
   }
 
   function getResults(payload) {
@@ -293,22 +292,69 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     return [];
+
   }
 
   function getStudent(payload) {
 
-    return payload.student ||
+    return (
+      payload.student ||
       payload.student_data ||
       payload.profile ||
-      null;
+      null
+    );
 
   }
 
   /* =========================================================
-     FETCH OFFICIAL RESULTS
+     SERVER ERROR HANDLING
   ========================================================= */
 
-  async function fetchResults(studentId, password, selection) {
+  function friendlyError(serverMessage) {
+
+    const text = String(serverMessage || "");
+
+    if (/fee|payment|paid|balance/i.test(text)) {
+
+      return (
+        "Your fee payment does not meet the requirements " +
+        "for this assessment. Please contact the school office."
+      );
+
+    }
+
+    if (/release|published|not available/i.test(text)) {
+
+      return (
+        "These results have not been released by the school yet."
+      );
+
+    }
+
+    if (
+      /invalid.*password|incorrect.*password|student.*not found/i
+        .test(text)
+    ) {
+
+      return (
+        "Student ID or Access Password is incorrect."
+      );
+
+    }
+
+    return "Unable to retrieve results. Please try again.";
+
+  }
+
+  /* =========================================================
+     FETCH OFFICIAL SAVED RESULTS
+  ========================================================= */
+
+  async function fetchResults(
+    studentId,
+    password,
+    selection
+  ) {
 
     const { data, error } = await db.rpc(
       "fca_student_get_assessment_results",
@@ -323,34 +369,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (error) {
 
-      console.error("FCA Supabase RPC error:", error);
-
-      const serverMessage = String(error.message || "");
-
-      if (/fee|payment|paid|balance/i.test(serverMessage)) {
-        throw new Error(
-          "Your fee payment does not meet the requirements " +
-          "for this assessment. Please contact the school office."
-        );
-      }
-
-      if (/release|published|available/i.test(serverMessage)) {
-        throw new Error(
-          "These results have not been released by the school yet."
-        );
-      }
-
-      if (
-        /invalid.*password|incorrect.*password|student.*not found/i
-          .test(serverMessage)
-      ) {
-        throw new Error(
-          "Student ID or Access Password is incorrect."
-        );
-      }
+      console.error(
+        "FCA Supabase RPC error:",
+        error
+      );
 
       throw new Error(
-        "Unable to retrieve results. Please try again."
+        friendlyError(error.message)
       );
 
     }
@@ -359,31 +384,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (payload.success === false || payload.error) {
 
-      const serverMessage = String(
-        payload.message || payload.error || ""
-      );
-
-      if (/fee|payment|paid|balance/i.test(serverMessage)) {
-        throw new Error(
-          "Your fee payment does not meet the requirements " +
-          "for this assessment. Please contact the school office."
-        );
-      }
-
-      if (/release|published|not available/i.test(serverMessage)) {
-        throw new Error(
-          "These results have not been released by the school yet."
-        );
-      }
-
-      if (/password|student.*not found|invalid.*student/i.test(serverMessage)) {
-        throw new Error(
-          "Student ID or Access Password is incorrect."
-        );
-      }
-
       throw new Error(
-        serverMessage || "Results could not be retrieved."
+        friendlyError(
+          payload.message || payload.error
+        )
       );
 
     }
@@ -391,47 +395,169 @@ document.addEventListener("DOMContentLoaded", () => {
     const student = getStudent(payload);
 
     if (!student) {
+
       throw new Error(
         "The server did not return a verified student profile."
       );
+
     }
 
     return {
       student,
-      results: getResults(payload),
-      payload
+      results: getResults(payload)
     };
 
   }
 
   /* =========================================================
-     DISPLAY OFFICIAL SAVED RESULTS
+     CREATE RESULTS TABLE
+  ========================================================= */
 
-     Display the values returned by Results Management.
-     Do not calculate marks, grades or positions.
+  function createResultsTable(results) {
+
+    const wrapper = document.createElement("div");
+
+    wrapper.style.cssText = [
+      "width:100%",
+      "overflow-x:auto",
+      "-webkit-overflow-scrolling:touch"
+    ].join(";");
+
+    const table = document.createElement("table");
+
+    table.style.cssText = [
+      "width:100%",
+      "min-width:650px",
+      "border-collapse:collapse",
+      "font-size:14px"
+    ].join(";");
+
+    const headings = [
+      "Subject",
+      "Saved Mark",
+      "Saved Grade",
+      "Teacher's Remark",
+      "Paper Marks"
+    ];
+
+    const thead = document.createElement("thead");
+    const headingRow = document.createElement("tr");
+
+    headings.forEach(label => {
+
+      const th = document.createElement("th");
+
+      th.textContent = label;
+
+      th.style.cssText = [
+        "background:#650d22",
+        "color:white",
+        "padding:13px 10px",
+        "text-align:left",
+        "white-space:nowrap"
+      ].join(";");
+
+      headingRow.appendChild(th);
+
+    });
+
+    thead.appendChild(headingRow);
+
+    const tbody = document.createElement("tbody");
+
+    results.forEach((result, index) => {
+
+      const row = document.createElement("tr");
+
+      if (index % 2 === 1) {
+        row.style.background = "#f8f6f3";
+      }
+
+      const values = [
+
+        result.subject ||
+          result.subject_name ||
+          "—",
+
+        result.mark ?? "—",
+
+        result.grade ?? "—",
+
+        result.teacher_remark ??
+          result.remark ??
+          "—",
+
+        result.paper_marks === null ||
+        result.paper_marks === undefined ||
+        result.paper_marks === ""
+          ? "—"
+          : typeof result.paper_marks === "object"
+            ? JSON.stringify(result.paper_marks)
+            : String(result.paper_marks)
+
+      ];
+
+      values.forEach(value => {
+
+        const td = document.createElement("td");
+
+        td.textContent = String(value);
+
+        td.style.cssText = [
+          "padding:12px 10px",
+          "border-bottom:1px solid #e5e0d9",
+          "vertical-align:top"
+        ].join(";");
+
+        row.appendChild(td);
+
+      });
+
+      tbody.appendChild(row);
+
+    });
+
+    table.append(thead, tbody);
+    wrapper.appendChild(table);
+
+    return wrapper;
+
+  }
+
+  /* =========================================================
+     DISPLAY OFFICIAL RESULTS
   ========================================================= */
 
   function displayResults(data, selection) {
 
     if (!portalView) {
+
       throw new Error(
-        "The results display area is missing from index.html."
+        "The results display area is missing."
       );
+
     }
 
     const { student, results } = data;
 
     portalView.replaceChildren();
 
+    /* Student information */
+
     const heading = document.createElement("div");
 
     heading.className = "card";
-    heading.style.cssText = "padding:20px;margin-bottom:18px;";
+    heading.style.cssText =
+      "padding:22px;margin-bottom:18px;";
 
     const title = document.createElement("h2");
+
     title.textContent = "Student Results";
 
-    const studentName = document.createElement("p");
+    title.style.cssText =
+      "font-family:Georgia,serif;margin-top:0;";
+
+    const studentName = document.createElement("h3");
 
     studentName.textContent =
       student.full_name ||
@@ -444,128 +570,118 @@ document.addEventListener("DOMContentLoaded", () => {
     details.className = "muted";
 
     details.textContent =
-      `${student.student_id || student.student_number || ""} · ` +
-      `${selection.year} · ${selection.term} · ` +
+      `${student.student_id || student.student_number || ""} | ` +
+      `${selection.year} | ${selection.term} | ` +
       `${selection.assessmentType}`;
 
-    heading.append(title, studentName, details);
+    heading.append(
+      title,
+      studentName,
+      details
+    );
 
     portalView.appendChild(heading);
 
-    if (!results.length) {
-
-      const empty = document.createElement("div");
-
-      empty.className = "card";
-      empty.style.padding = "20px";
-
-      empty.textContent =
-        "No saved results were found for this assessment.";
-
-      portalView.appendChild(empty);
-
-      return;
-
-    }
+    /* Results section */
 
     const section = document.createElement("div");
 
     section.className = "card";
-    section.style.cssText = "padding:18px;";
+    section.style.cssText = "padding:20px;";
 
     const sectionTitle = document.createElement("h3");
 
     sectionTitle.textContent = "Saved Subject Results";
 
+    sectionTitle.style.marginTop = "0";
+
     section.appendChild(sectionTitle);
 
-    const tableWrap = document.createElement("div");
+    if (!results.length) {
 
-    tableWrap.style.overflowX = "auto";
+      const empty = document.createElement("p");
 
-    const table = document.createElement("table");
+      empty.textContent =
+        "No saved results were found for this assessment.";
 
-    table.style.minWidth = "600px";
+      section.appendChild(empty);
 
-    const thead = document.createElement("thead");
-    const headerRow = document.createElement("tr");
+    } else {
 
-    [
-      "Subject",
-      "Saved Mark",
-      "Saved Grade",
-      "Teacher's Remark",
-      "Paper Marks"
-    ].forEach(label => {
-
-      const th = document.createElement("th");
-      th.textContent = label;
-
-      headerRow.appendChild(th);
-
-    });
-
-    thead.appendChild(headerRow);
-
-    const tbody = document.createElement("tbody");
-
-    results.forEach(result => {
-
-      const row = document.createElement("tr");
-
-      const subject = document.createElement("td");
-      subject.textContent =
-        result.subject ||
-        result.subject_name ||
-        "—";
-
-      const mark = document.createElement("td");
-      mark.textContent = result.mark ?? "—";
-
-      const grade = document.createElement("td");
-      grade.textContent = result.grade ?? "—";
-
-      const remark = document.createElement("td");
-      remark.textContent =
-        result.teacher_remark ??
-        result.remark ??
-        "—";
-
-      const paperMarks = document.createElement("td");
-
-      const papers = result.paper_marks;
-
-      if (papers === null || papers === undefined || papers === "") {
-        paperMarks.textContent = "—";
-      } else if (typeof papers === "object") {
-        paperMarks.textContent = JSON.stringify(papers);
-      } else {
-        paperMarks.textContent = String(papers);
-      }
-
-      row.append(
-        subject,
-        mark,
-        grade,
-        remark,
-        paperMarks
+      section.appendChild(
+        createResultsTable(results)
       );
 
-      tbody.appendChild(row);
+    }
+
+    portalView.appendChild(section);
+
+    /* Back button */
+
+    const actions = document.createElement("div");
+
+    actions.style.cssText =
+      "margin-top:20px;text-align:center;";
+
+    const backButton = document.createElement("button");
+
+    backButton.type = "button";
+    backButton.className = "secondary";
+    backButton.textContent = "Back to Login";
+
+    backButton.addEventListener("click", () => {
+
+      sessionStorage.removeItem(SESSION_KEY);
+
+      idInput.value = "";
+      passInput.value = "";
+
+      portalView.replaceChildren();
+
+      clearMessage();
+
+      showPortal(false);
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
 
     });
 
-    table.append(thead, tbody);
-    tableWrap.appendChild(table);
-    section.appendChild(tableWrap);
-
-    portalView.appendChild(section);
+    actions.appendChild(backButton);
+    portalView.appendChild(actions);
 
   }
 
   /* =========================================================
-     DATABASE CONNECTION
+     CHECK REQUIRED ELEMENTS
   ========================================================= */
+
+  if (!form || !idInput || !passInput || !portalView) {
+
+    console.error(
+      "FCA portal: Required HTML elements are missing."
+    );
+
+    return;
+
+  }
+
+  try {
+
+    setupAssessmentControls();
+
+  } catch (error) {
+
+    message(error.message);
+    console.error(error);
+
+    if (submit) submit.disabled = true;
+
+    return;
+
+  }
 
   if (!db) {
 
@@ -579,18 +695,6 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
 
   }
-
-  if (!form || !idInput || !passInput || !portalView) {
-
-    console.error(
-      "FCA portal: Required HTML elements are missing."
-    );
-
-    return;
-
-  }
-
-  ensureAssessmentControls();
 
   /* =========================================================
      STUDENT LOGIN
@@ -663,7 +767,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     } catch (error) {
 
-      console.error("FCA results lookup:", error);
+      console.error(
+        "FCA results lookup:",
+        error
+      );
 
       showPortal(false);
 
@@ -684,40 +791,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
   });
-
-  /* =========================================================
-     BACK TO LOGIN
-  ========================================================= */
-
-  const logoutButton = document.createElement("button");
-
-  logoutButton.type = "button";
-  logoutButton.className = "secondary";
-  logoutButton.textContent = "Back to Login";
-
-  logoutButton.style.marginTop = "18px";
-
-  logoutButton.addEventListener("click", () => {
-
-    sessionStorage.removeItem(SESSION_KEY);
-
-    idInput.value = "";
-    passInput.value = "";
-
-    portalView.replaceChildren();
-
-    clearMessage();
-
-    showPortal(false);
-
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
-
-  });
-
-  portalView.appendChild(logoutButton);
 
   /* =========================================================
      START IN LOGIN VIEW

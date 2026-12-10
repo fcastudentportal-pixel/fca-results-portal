@@ -95,11 +95,40 @@
             <path d="M6.6 6.6C3.7 8.5 2 12 2 12s3.5 8 10 8c1.3 0 2.5-.3 3.6-.8"/>
           </svg>
          </button>
-         </div>
+                  </div>
         </label>
-          <button class="primary" type="submit">
-           View Results
-          </button>
+
+        <!-- ACADEMIC YEAR -->
+        <label class="selection-label">
+          Academic Year
+          <select id="academicYear" required>
+            <option value="2026" selected>2026</option>
+          </select>
+        </label>
+
+        <!-- TERM -->
+        <label class="selection-label">
+          Term
+          <select id="assessmentTerm" required>
+            <option value="Term 1" selected>Term 1</option>
+            <option value="Term 2">Term 2</option>
+            <option value="Term 3">Term 3</option>
+          </select>
+        </label>
+
+        <!-- ASSESSMENT -->
+        <label class="selection-label">
+          Assessment
+          <select id="assessmentType" required>
+            <option value="End-of-Term" selected>End-of-Term</option>
+            <option value="Mid-Term">Mid-Term</option>
+            <option value="Continuous Assessment">Continuous Assessment</option>
+          </select>
+        </label>
+
+        <button class="primary" type="submit">
+          View Results
+        </button>
       </form>
     </section>
 

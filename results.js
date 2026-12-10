@@ -181,10 +181,31 @@ function attachEvents() {
   document.getElementById("printResultBtn")
   ?.addEventListener("click", printResult);
 
-document
-  .getElementById("shareSummaryBtn")
-  ?.addEventListener("click", shareResultPDF);
+// SHARE RESULTS PDF
+document.addEventListener("click", function(event) {
 
+  const button = event.target.closest("#shareSummaryBtn");
+
+  if (!button) return;
+
+  event.preventDefault();
+
+  console.log("FCA Share button clicked.");
+
+  if (typeof shareResultPDF !== "function") {
+    console.error("shareResultPDF function is missing.");
+
+    showGlobalMessage(
+      "PDF sharing function was not loaded.",
+      "error"
+    );
+
+    return;
+  }
+
+  shareResultPDF();
+
+});
   dom.releaseResultsBtn?.addEventListener(
     "click",
     toggleResultsRelease

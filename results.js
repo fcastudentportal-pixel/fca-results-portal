@@ -2487,21 +2487,17 @@ function downloadResult() {
 
 
 function ensureOfficialResultElements() {
-  const academicYear = document.getElementById("resultAcademicYear");
-  const term = document.getElementById("resultTerm");
-  const assessment = document.getElementById("resultAssessment");
+const result = document.getElementById("printableResult");
 
-  if (academicYear) {
-    academicYear.textContent = selectedAcademicYear;
-  }
+if (!result) return;
 
-  if (term) {
-    term.textContent = selectedTerm;
-  }
+// Create or locate the result action buttons.
+let actions = result.querySelector(".results-actions");
 
-  if (assessment) {
-    assessment.textContent = selectedAssessmentType;
-  }
+if (!actions) {
+actions = document.createElement("div");
+actions.className = "results-actions";
+result.appendChild(actions);
 }
 
 

@@ -2420,3 +2420,17 @@ gap: 14px;
 #resultsReleasePanel[hidden] {
   display: none !important;
 }
+/* OFFICIAL RESULTS FOOTER — CENTRED DESIGN */
+.official-results-footer {
+  display: block;
+  width: 100%;
+  margin-top: 24px;
+  padding: 18px 10px 10px;
+  border-top: 2px solid #68102b;
+  text-align: center !important;
+  box-sizing: border-box;
+}
+
+.official-results-footer * {
+  text-align: center !important;
+}

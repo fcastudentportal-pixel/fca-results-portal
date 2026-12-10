@@ -2484,124 +2484,67 @@ function downloadResult() {
    OFFICIAL RESULT DETAILS, PRINT AND EMAIL
 ========================================================= */
 
+
 function ensureOfficialResultElements() {
   const result = document.getElementById("printableResult");
-
   if (!result) return;
 
-  // Create or locate the result action buttons.
-  let actions = result.querySelector(".results-actions");
+  // =======================================================
+  // ACADEMIC INFORMATION
+  // =======================================================
 
-  if (!actions) {
-    actions = document.createElement("div");
-    actions.className = "results-actions";
-    result.appendChild(actions);
-  }
-
-  let downloadButton = document.getElementById("downloadPdfBtn");
-
-  if (!downloadButton) {
-    downloadButton = document.createElement("button");
-    downloadButton.id = "downloadPdfBtn";
-    downloadButton.type = "button";
-    downloadButton.textContent = "Download PDF";
-    downloadButton.className = "primary-button";
-    downloadButton.addEventListener("click", downloadResult);
-    actions.appendChild(downloadButton);
-  } else if (!actions.contains(downloadButton)) {
-    actions.appendChild(downloadButton);
-  }
-
-  // Print button.
-  let printButton = document.getElementById("printResultBtn");
-
-  if (!printButton) {
-    printButton = document.createElement("button");
-    printButton.id = "printResultBtn";
-    printButton.type = "button";
-    printButton.textContent = "Print Result";
-    printButton.className = "secondary-button";
-    printButton.addEventListener("click", printResult);
-  }
-
-  if (!actions.contains(printButton)) {
-    actions.appendChild(printButton);
-  }
-
-  // Email button.
-  let emailButton = document.getElementById("emailSummaryBtn");
-
-  if (!emailButton) {
-    emailButton = document.createElement("button");
-    emailButton.id = "emailSummaryBtn";
-    emailButton.type = "button";
-    emailButton.textContent = "Email Summary";
-    emailButton.className = "secondary-button";
-    emailButton.addEventListener("click", emailResultSummary);
-  }
-
-  if (!actions.contains(emailButton)) {
-    actions.appendChild(emailButton);
-  }
-
-  // Academic information below the produced results.
   let metadata = document.getElementById("fcaOfficialResultMeta");
 
   if (!metadata) {
     metadata = document.createElement("section");
     metadata.id = "fcaOfficialResultMeta";
-    result.appendChild(metadata);
   }
 
-  const termNumber = Number(
-    String(selectedTerm).replace(/\D/g, "")
-  );
-
-  const assessmentStatus = releaseStatusAvailable
-    ? (resultsAreReleased ? "Released" : "Not Released")
-    : "Unable to verify";
-
   metadata.innerHTML = `
-    <div class="fca-result-meta-heading">
-      OFFICIAL ASSESSMENT INFORMATION
-    </div>
-
     <div class="fca-result-meta-grid">
       <div>
-        <span>Academic Year</span>
+        <span>ACADEMIC YEAR</span>
         <strong>${escapeHtml(selectedAcademicYear)}</strong>
       </div>
 
       <div>
-        <span>Term Number</span>
-        <strong>${Number.isFinite(termNumber) && termNumber > 0
-          ? termNumber
-          : "—"}</strong>
+        <span>TERM</span>
+        <strong>${escapeHtml(selectedTerm)}</strong>
       </div>
 
       <div>
-        <span>Assessment Type</span>
+        <span>ASSESSMENT</span>
         <strong>${escapeHtml(selectedAssessmentType)}</strong>
-      </div>
-
-      <div>
-        <span>Assessment Status</span>
-        <strong class="${
-          resultsAreReleased ? "fca-status-released" : "fca-status-pending"
-        }">
-          ${escapeHtml(assessmentStatus)}
-        </strong>
       </div>
     </div>
   `;
 
-  // Official school footer.
+  // Place academic information immediately after
+  // Full Name, Student ID and Class, before Gender.
+  if (dom.studentGender) {
+    const genderContainer = dom.studentGender.parentElement;
+
+    if (genderContainer && genderContainer.parentElement) {
+      genderContainer.parentElement.insertBefore(
+        metadata,
+        genderContainer
+      );
+    } else {
+      result.insertBefore(metadata, result.firstChild);
+    }
+  } else {
+    result.insertBefore(metadata, result.firstChild);
+  }
+
+  // =======================================================
+  // OFFICIAL SCHOOL FOOTER
+  // =======================================================
+
   let footer = document.getElementById("fcaOfficialResultFooter");
 
   if (!footer) {
     footer = document.createElement("footer");
     footer.id = "fcaOfficialResultFooter";
-    result.appendChild(footer);
   }
 
   footer.innerHTML = `
@@ -2613,11 +2556,7 @@ function ensureOfficialResultElements() {
       SKILLS KNOWLEDGE INNOVATION
     </div>
 
-    <div class="fca-footer-line"></div>
-
-    <p>
-      OFFICIAL STUDENT RESULTS
-    </p>
+    <p>OFFICIAL STUDENT RESULTS</p>
 
     <small>
       This document represents the academic results recorded
@@ -2630,8 +2569,81 @@ function ensureOfficialResultElements() {
     </small>
   `;
 
+  // =======================================================
+  // ACTION BUTTONS
+  // =======================================================
+
+  let actions = result.querySelector(".results-actions");
+
+  if (!actions) {
+    actions = document.createElement("div");
+    actions.className = "results-actions";
+  }
+
+  let downloadButton = document.getElementById("downloadPdfBtn");
+
+  if (!downloadButton) {
+    downloadButton = document.createElement("button");
+    downloadButton.id = "downloadPdfBtn";
+    downloadButton.type = "button";
+    downloadButton.addEventListener("click", downloadResult);
+  }
+
+  downloadButton.textContent = "Download Results PDF";
+  downloadButton.className = "secondary-button";
+
+  let backButton = document.getElementById("backToStudentsBtn");
+
+  if (!backButton) {
+    backButton = document.createElement("button");
+    backButton.id = "backToStudentsBtn";
+    backButton.type = "button";
+    backButton.addEventListener("click", showStudents);
+  }
+
+  backButton.textContent = "Back to Students";
+  backButton.className = "secondary-button";
+
+  let printButton = document.getElementById("printResultBtn");
+
+  if (!printButton) {
+    printButton = document.createElement("button");
+    printButton.id = "printResultBtn";
+    printButton.type = "button";
+    printButton.addEventListener("click", printResult);
+  }
+
+  printButton.textContent = "Print Result";
+  printButton.className = "secondary-button";
+
+  let emailButton = document.getElementById("emailSummaryBtn");
+
+  if (!emailButton) {
+    emailButton = document.createElement("button");
+    emailButton.id = "emailSummaryBtn";
+    emailButton.type = "button";
+    emailButton.addEventListener("click", emailResultSummary);
+  }
+
+  emailButton.textContent = "Email Summary";
+  emailButton.className = "secondary-button";
+
+  // Exact requested button order.
+  actions.replaceChildren(
+    downloadButton,
+    printButton,
+    emailButton,
+    backButton
+  );
+
+  // Footer comes after Overall Results.
+  // Buttons come after the official footer.
+  result.appendChild(footer);
+  result.appendChild(actions);
+
   addOfficialResultStyles();
 }
+
 
 /* =========================================================
    PRINT RESULT

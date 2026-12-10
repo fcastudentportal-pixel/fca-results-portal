@@ -1083,7 +1083,6 @@ function updateSubjectRow(row, papers, inputs, elements) {
 /* =========================================================
    SUBJECT PERCENTAGE AND GRADING
 ========================================================= */
-
 function calculateSubjectPercentage(papers, values) {
   const maximum = papers.reduce(
     (sum, paper) => sum + Number(paper.max),
@@ -1438,7 +1437,6 @@ function extractStudentSubjectIds(student) {
 /* =========================================================
    OVERALL CALCULATIONS
 ========================================================= */
-
 function isEnglishSubject(subject) {
   return getSubjectName(subject).trim().toLowerCase() === "english";
 }

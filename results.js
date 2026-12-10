@@ -2485,104 +2485,167 @@ function printResult() {
   window.print();
 }
 
+
 /* =========================================================
-   EMAIL RESULT SUMMARY
+   SHARE OFFICIAL RESULTS AS PDF
+   Supports Android and iOS native sharing
 ========================================================= */
 
-function emailResultSummary() {
+async function shareResultPDF() {
   if (!selectedStudent) {
-    showGlobalMessage("No student has been selected.", "error");
+    showGlobalMessage(
+      "No student has been selected.",
+      "error"
+    );
+    return;
+  }
+
+  const result = document.getElementById("printableResult");
+  const button = document.getElementById("shareSummaryBtn");
+
+  if (!result) {
+    showGlobalMessage(
+      "Student results document was not found.",
+      "error"
+    );
+    return;
+  }
+
+  if (typeof html2pdf === "undefined") {
+    showGlobalMessage(
+      "PDF generator is unavailable. Please refresh the page.",
+      "error"
+    );
     return;
   }
 
   const studentName = getStudentName(selectedStudent);
-  const studentId = getStudentId(selectedStudent);
-  const className = getClassName(selectedClass);
 
-  const overallResult =
-    document.getElementById("overallResult")?.textContent.trim() ||
-    "Not available";
+  const safeName = String(studentName)
+    .replace(/[^a-z0-9]+/gi, "-")
+    .replace(/^-|-$/g, "");
 
-  const overallDetails =
-    document.getElementById("overallResultDetails")?.textContent.trim() ||
-    "";
+  const filename =
+    `FCA-Student-Results-${safeName}-${selectedAcademicYear}.pdf`;
 
-  const position =
-    document.getElementById("studentPosition")?.textContent.trim() ||
-    "Not available";
+  const originalButtonText = button?.innerHTML;
 
-  const rows = Array.from(
-    document.querySelectorAll("#overallResultsBody tr")
-  );
+  // Hide action buttons while generating the PDF.
+  const actions = result.querySelector(".results-actions");
 
-  const subjectLines = rows.map(row => {
-    const cells = Array.from(row.querySelectorAll("td"));
+  try {
+    if (button) {
+      button.disabled = true;
+      button.textContent = "Preparing PDF...";
+    }
 
-    if (cells.length < 6) return "";
+    ensureOfficialResultElements();
 
-    return [
-      cells[1].textContent.trim(),
-      "Mark: " + cells[2].textContent.trim(),
-      "Position: " + cells[3].textContent.trim(),
-      "Grade: " + cells[4].textContent.trim(),
-      "Remark: " + cells[5].textContent.trim()
-    ].join(" | ");
-  }).filter(Boolean);
+    if (actions) {
+      actions.style.display = "none";
+    }
 
-  const releaseStatus = !releaseStatusAvailable
-    ? "Unable to verify"
-    : resultsAreReleased
-      ? "Released"
-      : "Not Released";
+    const options = {
+      margin: 10,
+      filename: filename,
+      image: {
+        type: "jpeg",
+        quality: 0.98
+      },
+      html2canvas: {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: "#ffffff",
+        scrollY: 0
+      },
+      jsPDF: {
+        unit: "mm",
+        format: "a4",
+        orientation: "portrait"
+      },
+      pagebreak: {
+        mode: ["css", "legacy"]
+      }
+    };
 
-  const subjectSummary = subjectLines.length
-    ? subjectLines.join("\n")
-    : "No subject results are available.";
+    const pdfBlob = await html2pdf()
+      .set(options)
+      .from(result)
+      .outputPdf("blob");
 
-  const emailSubject =
-    "FCA Academic Results - " + studentName;
+    const pdfFile = new File(
+      [pdfBlob],
+      filename,
+      {
+        type: "application/pdf"
+      }
+    );
 
-  const emailBody = `
-FIRST CLASS ACADEMY
-SKILLS KNOWLEDGE INNOVATION
+    // Use the phone's native sharing menu.
+    if (
+      navigator.share &&
+      navigator.canShare &&
+      navigator.canShare({ files: [pdfFile] })
+    ) {
+      await navigator.share({
+        title: "FCA Official Student Results",
+        text: `Official academic results for ${studentName}.`,
+        files: [pdfFile]
+      });
 
-STUDENT RESULTS SUMMARY
+      showGlobalMessage(
+        "PDF sharing completed.",
+        "success"
+      );
 
-Student Name: ${studentName}
-Student ID: ${studentId}
-Class: ${className}
+    } else {
+      // Fallback: download the PDF.
+      const url = URL.createObjectURL(pdfBlob);
 
-ACADEMIC INFORMATION
-Academic Year: ${selectedAcademicYear}
-Term Number: ${String(selectedTerm).replace(/\D/g, "")}
-Assessment Type: ${selectedAssessmentType}
-Assessment Status: ${releaseStatus}
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
 
-SUBJECT RESULTS
-${subjectSummary}
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
 
-OVERALL RESULT
-${overallResult}
-${overallDetails}
+      setTimeout(() => {
+        URL.revokeObjectURL(url);
+      }, 60000);
 
-Class Position: ${position}
+      showGlobalMessage(
+        "PDF downloaded. You can now share it from your downloads.",
+        "success"
+      );
+    }
 
-OFFICIAL NOTICE
-This summary reflects the results recorded in the
-First Class Academy Results Management System.
+  } catch (error) {
+    if (error.name === "AbortError") {
+      // The user cancelled the sharing menu.
+      return;
+    }
 
-FIRST CLASS ACADEMY
-SKILLS KNOWLEDGE INNOVATION
-  `.trim();
+    console.error("FCA PDF sharing error:", error);
 
-  const mailto =
-    "mailto:?subject=" +
-    encodeURIComponent(emailSubject) +
-    "&body=" +
-    encodeURIComponent(emailBody);
+    showGlobalMessage(
+      "Unable to generate or share the results PDF.",
+      "error"
+    );
 
-  window.location.href = mailto;
+  } finally {
+    if (actions) {
+      actions.style.display = "";
+    }
+
+    if (button) {
+      button.disabled = false;
+      button.innerHTML =
+        originalButtonText || "↗ Share Results PDF";
+    }
+  }
 }
+
 
 /* =========================================================
    OFFICIAL RESULT STYLES

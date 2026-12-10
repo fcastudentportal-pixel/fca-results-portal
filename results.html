@@ -549,197 +549,237 @@
           <!-- End of entryView -->
 
 
-          <!-- =================================================
-               VIEW 4 — OVERALL RESULTS
-          ================================================== -->
+          
+<!-- =================================================
+     VIEW 4 — OVERALL RESULTS
+================================================== -->
 
-          <section
-            id="overallView"
-            class="results-view hidden"
-          >
+<section
+  id="overallView"
+  class="results-view hidden"
+>
 
-            <div class="overall-toolbar">
+  <div class="overall-toolbar">
 
-              <button
-                id="backToEntryBtn"
-                class="back-button"
-                type="button"
-              >
-                ← Results
-              </button>
+    <button
+      id="backToEntryBtn"
+      class="back-button"
+      type="button"
+    >
+      ← Results
+    </button>
 
-
-              <button
-                id="backToStudentsFromOverallBtn"
-                class="secondary-button small-button"
-                type="button"
-              >
-                Back to Students
-              </button>
-
-            </div>
+  </div>
 
 
-            <!-- PRINTABLE RESULT -->
+  <!-- PRINTABLE RESULT -->
 
-            <section
-              id="printableResult"
-              class="results-card"
-            >
+  <section
+    id="printableResult"
+    class="results-card"
+  >
 
-              <div class="results-title">
+    <div class="results-title">
 
-                <div class="results-title-text">
+      <div class="results-title-text">
 
-                  <div class="eyebrow">
-                    ACADEMIC PERFORMANCE
-                  </div>
+        <div class="eyebrow">
+          ACADEMIC PERFORMANCE
+        </div>
 
-                  <h2>
-                    Student Results
-                  </h2>
+        <h2>Student Results</h2>
 
-                </div>
+      </div>
+
+      <div class="results-logo">
+
+        <img
+          src="fca-logo.png"
+          alt="FCA Logo"
+        >
+
+      </div>
+
+    </div>
 
 
-                <div class="results-logo">
+    <!-- STUDENT DETAILS -->
 
-                  <img
-                    src="fca-logo.png"
-                    alt="FCA Logo"
-                  >
+    <div class="student-details">
 
-                </div>
+      <div>
+        <span>Full Name</span>
+        <strong id="studentName">—</strong>
+      </div>
 
+      <div>
+        <span>Student ID</span>
+        <strong id="studentId">—</strong>
+      </div>
+
+      <div>
+        <span>Class</span>
+        <strong id="studentClass">—</strong>
+      </div>
+
+
+      <!-- ACADEMIC INFORMATION -->
+
+      <div>
+        <span>Academic Year</span>
+        <strong id="resultAcademicYear">—</strong>
+      </div>
+
+      <div>
+        <span>Term</span>
+        <strong id="resultTerm">—</strong>
+      </div>
+
+      <div>
+        <span>Assessment</span>
+        <strong id="resultAssessment">—</strong>
+      </div>
+
+
+      <!-- OTHER STUDENT INFORMATION -->
+
+      <div>
+        <span>Gender</span>
+        <strong id="studentGender">—</strong>
+      </div>
+
+      <div>
+        <span>Subjects Taken</span>
+        <strong id="studentSubjectCount">—</strong>
+      </div>
+
+      <div class="summary-item">
+        <span class="summary-label">Position in Class</span>
+        <strong id="studentPosition">—</strong>
+      </div>
+
+    </div>
+
+
+    <!-- RESULTS TABLE -->
+
+    <div class="table-wrap">
+
+      <table id="resultsTable">
+
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Subject</th>
+            <th>Percentage</th>
+            <th>Subject Position</th>
+            <th>Grade</th>
+            <th>Classification</th>
+          </tr>
+        </thead>
+
+        <tbody id="overallResultsBody">
+
+          <tr>
+            <td colspan="6">
+              <div class="table-loading">
+                Loading results...
               </div>
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
 
 
-              <!-- STUDENT DETAILS -->
+    <!-- OVERALL RESULT -->
 
-              <div class="student-details">
+    <div class="overall-result">
 
-                <div>
-                  <span>Full Name</span>
-                  <strong id="studentName">—</strong>
-                </div>
+      <div>
 
+        <span>OVERALL RESULT</span>
 
-                <div>
-                  <span>Student ID</span>
-                  <strong id="studentId">—</strong>
-                </div>
+        <small id="overallResultDetails">
+          —
+        </small>
 
+      </div>
 
-                <div>
-                  <span>Class</span>
-                  <strong id="studentClass">—</strong>
-                </div>
+      <strong id="overallResult">—</strong>
+
+    </div>
 
 
-                <div>
-                  <span>Gender</span>
-                  <strong id="studentGender">—</strong>
-                </div>
+    <!-- OFFICIAL FOOTER -->
+
+    <div class="official-results-footer">
+
+      <h2>FIRST CLASS ACADEMY</h2>
+
+      <h3>SKILLS KNOWLEDGE INNOVATION</h3>
+
+      <h4>OFFICIAL STUDENT RESULTS</h4>
+
+      <p>
+        This document represents the academic results
+        recorded by First Class Academy for the assessment
+        indicated above.
+      </p>
+
+      <small>
+        Any alteration or unauthorised reproduction of this
+        document is not permitted.
+      </small>
+
+    </div>
 
 
-                <div>
-                  <span>Subjects Taken</span>
-                  <strong id="studentSubjectCount">—</strong>
-                </div>
+    <!-- ACTION BUTTONS -->
 
+    <div class="results-actions">
 
-                <div class="summary-item">
-  <span class="summary-label">Position in Class</span>
-  <strong id="studentPosition">—</strong>
-</div>
+      <button
+        id="downloadPdfBtn"
+        class="secondary"
+        type="button"
+      >
+        Download Results PDF
+      </button>
 
-              </div>
+      <button
+        id="printResultBtn"
+        class="secondary"
+        type="button"
+      >
+        Print Result
+      </button>
 
+      <button
+        id="emailSummaryBtn"
+        class="secondary"
+        type="button"
+      >
+        Email Summary
+      </button>
 
-              <!-- RESULTS TABLE -->
+      <button
+        id="overallBackBtn"
+        class="secondary"
+        type="button"
+      >
+        Back to Students
+      </button>
 
-          <div class="table-wrap">
+    </div>
 
-            <table id="resultsTable">
+  </section>
 
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>Subject</th>
-                  <th>Percentage</th>
-                  <th>Subject Position</th>
-                  <th>Grade</th>
-                  <th>Classification</th>
-                </tr>
-              </thead>
+</section>
 
-              <tbody id="overallResultsBody">
-
-                <tr>
-                  <td colspan="6">
-                    <div class="table-loading">
-                      Loading results...
-                    </div>
-                  </td>
-                </tr>
-
-              </tbody>
-
-            </table>
-
-          </div>
-
-
-              <!-- OVERALL RESULT -->
-
-              <div class="overall-result">
-
-                <div>
-
-                  <span>
-                    OVERALL RESULT
-                  </span>
-
-                  <small id="overallResultDetails">
-                    —
-                  </small>
-
-                </div>
-
-
-                <strong id="overallResult">
-                  —
-                </strong>
-
-              </div>
-
-
-              <!-- ACTIONS -->
-
-              <div class="results-actions">
-
-                <button
-                  id="downloadPdfBtn"
-                  class="primary"
-                  type="button"
-                >
-                  Download Results PDF
-                </button>
-
-
-                <button
-                  id="overallBackBtn"
-                  class="secondary"
-                  type="button"
-                >
-                  Back to Students
-                </button>
-
-              </div>
-
-            </section>
-
-          </section>
 
 
           <!-- GLOBAL MESSAGE -->

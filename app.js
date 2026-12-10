@@ -6,10 +6,8 @@ document.addEventListener("DOMContentLoaded", () => {
   /* =========================================================
      FIRST CLASS ACADEMY — STUDENT RESULTS PORTAL
 
-     Login → Verify Student → Retrieve Official Saved Results
-
-     Results Management is the source of truth.
-     No client-side grading or result calculations.
+     Supabase is the source of truth.
+     No client-side grading or ranking calculations.
   ========================================================= */
 
   const db = window.fcaSupabase;
@@ -25,6 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const SESSION_KEY = "fca_logged_in_student_id";
 
   const FIRST_YEAR = 2026;
+
   const currentYear = Math.max(
     FIRST_YEAR,
     new Date().getFullYear()
@@ -306,6 +305,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
   }
 
+  function getOverall(payload) {
+
+    return payload.overall || {};
+
+  }
+
+  function getClassPosition(payload) {
+
+    return payload.class_position || {};
+
+  }
+
   /* =========================================================
      SERVER ERROR HANDLING
   ========================================================= */
@@ -347,7 +358,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =========================================================
-     FETCH OFFICIAL SAVED RESULTS
+     FETCH OFFICIAL SAVED RESULTS AND SUMMARY
   ========================================================= */
 
   async function fetchResults(
@@ -403,9 +414,178 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     return {
+
       student,
-      results: getResults(payload)
+
+      results: getResults(payload),
+
+      overall: getOverall(payload),
+
+      classPosition: getClassPosition(payload)
+
     };
+
+  }
+
+  /* =========================================================
+     CREATE SUMMARY ITEM
+  ========================================================= */
+
+  function createSummaryItem(label, value) {
+
+    const item = document.createElement("div");
+
+    item.style.cssText = [
+      "background:#f8f6f3",
+      "border:1px solid #e8e1da",
+      "border-radius:10px",
+      "padding:15px",
+      "min-width:0"
+    ].join(";");
+
+    const heading = document.createElement("p");
+
+    heading.textContent = label;
+
+    heading.style.cssText = [
+      "margin:0 0 8px",
+      "font-size:12px",
+      "color:#777"
+    ].join(";");
+
+    const result = document.createElement("h3");
+
+    result.textContent = String(value);
+
+    result.style.cssText = [
+      "margin:0",
+      "font-size:20px",
+      "color:#650d22"
+    ].join(";");
+
+    item.append(heading, result);
+
+    return item;
+
+  }
+
+  /* =========================================================
+     CREATE OFFICIAL OVERALL RESULTS SECTION
+  ========================================================= */
+
+  function createOverallSection(
+    overall,
+    classPosition,
+    student
+  ) {
+
+    const section = document.createElement("div");
+
+    section.className = "card";
+
+    section.style.cssText = [
+      "padding:20px",
+      "margin-bottom:18px"
+    ].join(";");
+
+    const title = document.createElement("h3");
+
+    title.textContent = "Overall Academic Performance";
+
+    title.style.marginTop = "0";
+
+    section.appendChild(title);
+
+    const grid = document.createElement("div");
+
+    grid.style.cssText = [
+      "display:grid",
+      "grid-template-columns:repeat(auto-fit,minmax(135px,1fr))",
+      "gap:12px"
+    ].join(";");
+
+    const completed = Number(overall.completed_count || 0);
+    const passed = Number(overall.passed_count || 0);
+
+    const status = overall.status || "Not Available";
+
+    const statusLabel = completed > 0
+      ? status
+      : "Not Available";
+
+    const statusItem = createSummaryItem(
+      "Overall Status",
+      statusLabel
+    );
+
+    const statusValue = statusItem.querySelector("h3");
+
+    if (statusValue && completed > 0) {
+
+      statusValue.style.color =
+        status === "PASS" ? "#16803c" : "#b42318";
+
+    }
+
+    grid.appendChild(statusItem);
+
+    grid.appendChild(
+      createSummaryItem(
+        "Passed Subjects",
+        `${passed} / ${completed}`
+      )
+    );
+
+    const position = classPosition.position;
+    const totalStudents = classPosition.total_students;
+
+    grid.appendChild(
+      createSummaryItem(
+        "Class Position",
+        position !== null && position !== undefined
+          ? `${position} / ${totalStudents}`
+          : "Not Available"
+      )
+    );
+
+    if (Number(student.form_number) >= 3) {
+
+      const aggregate = overall.aggregate;
+
+      grid.appendChild(
+        createSummaryItem(
+          "Aggregate Points",
+          aggregate !== null && aggregate !== undefined
+            ? aggregate
+            : "Not Available"
+        )
+      );
+
+    }
+
+    section.appendChild(grid);
+
+    const english = document.createElement("p");
+
+    english.style.cssText = [
+      "margin:15px 0 0",
+      "font-size:13px",
+      "color:#666"
+    ].join(";");
+
+    english.textContent =
+      "English: " +
+      (
+        overall.english_completed
+          ? overall.english_passed
+            ? "Passed"
+            : "Not Passed"
+          : "No completed result"
+      );
+
+    section.appendChild(english);
+
+    return section;
 
   }
 
@@ -427,7 +607,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     table.style.cssText = [
       "width:100%",
-      "min-width:650px",
+      "min-width:760px",
       "border-collapse:collapse",
       "font-size:14px"
     ].join(";");
@@ -436,6 +616,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "Subject",
       "Saved Mark",
       "Saved Grade",
+      "Subject Position",
       "Teacher's Remark",
       "Paper Marks"
     ];
@@ -473,6 +654,22 @@ document.addEventListener("DOMContentLoaded", () => {
         row.style.background = "#f8f6f3";
       }
 
+      const subjectPosition = result.subject_position;
+
+      let positionText = "—";
+
+      if (
+        subjectPosition &&
+        subjectPosition.position !== null &&
+        subjectPosition.position !== undefined
+      ) {
+
+        positionText =
+          `${subjectPosition.position} / ` +
+          `${subjectPosition.total_students}`;
+
+      }
+
       const values = [
 
         result.subject ||
@@ -482,6 +679,8 @@ document.addEventListener("DOMContentLoaded", () => {
         result.mark ?? "—",
 
         result.grade ?? "—",
+
+        positionText,
 
         result.teacher_remark ??
           result.remark ??
@@ -518,6 +717,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     table.append(thead, tbody);
+
     wrapper.appendChild(table);
 
     return wrapper;
@@ -538,7 +738,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-    const { student, results } = data;
+    const {
+      student,
+      results,
+      overall,
+      classPosition
+    } = data;
 
     portalView.replaceChildren();
 
@@ -547,6 +752,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const heading = document.createElement("div");
 
     heading.className = "card";
+
     heading.style.cssText =
       "padding:22px;margin-bottom:18px;";
 
@@ -571,6 +777,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     details.textContent =
       `${student.student_id || student.student_number || ""} | ` +
+      `Form ${student.form_number || ""} | ` +
       `${selection.year} | ${selection.term} | ` +
       `${selection.assessmentType}`;
 
@@ -582,11 +789,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
     portalView.appendChild(heading);
 
-    /* Results section */
+    /* Overall performance */
+
+    portalView.appendChild(
+      createOverallSection(
+        overall,
+        classPosition,
+        student
+      )
+    );
+
+    /* Subject results */
 
     const section = document.createElement("div");
 
     section.className = "card";
+
     section.style.cssText = "padding:20px;";
 
     const sectionTitle = document.createElement("h3");
@@ -626,7 +844,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const backButton = document.createElement("button");
 
     backButton.type = "button";
+
     backButton.className = "secondary";
+
     backButton.textContent = "Back to Login";
 
     backButton.addEventListener("click", () => {
@@ -650,6 +870,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     actions.appendChild(backButton);
+
     portalView.appendChild(actions);
 
   }
@@ -675,6 +896,7 @@ document.addEventListener("DOMContentLoaded", () => {
   } catch (error) {
 
     message(error.message);
+
     console.error(error);
 
     if (submit) submit.disabled = true;
@@ -728,6 +950,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch (error) {
 
       message(error.message);
+
       return;
 
     }
@@ -737,6 +960,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (submit) {
 
       submit.disabled = true;
+
       submit.textContent = "Checking...";
 
     }
@@ -784,6 +1008,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (submit) {
 
         submit.disabled = false;
+
         submit.textContent = oldText;
 
       }

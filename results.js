@@ -2768,6 +2768,7 @@ SKILLS KNOWLEDGE INNOVATION
    OFFICIAL RESULT STYLES
 ========================================================= */
 
+
 function addOfficialResultStyles() {
   if (document.getElementById("fcaOfficialResultStyles")) return;
 
@@ -2776,55 +2777,41 @@ function addOfficialResultStyles() {
 
   style.textContent = `
     #fcaOfficialResultMeta {
-      margin-top: 25px;
-      padding: 16px;
+      grid-column: 1 / -1;
+      width: 100%;
+      margin: 8px 0;
+      padding: 12px;
       border: 1px solid #d8c9cc;
       border-radius: 8px;
       background: #fff;
       color: #222;
-      page-break-inside: avoid;
-      break-inside: avoid;
-    }
-
-    .fca-result-meta-heading {
-      margin-bottom: 14px;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      color: #3e0714;
+      box-sizing: border-box;
     }
 
     .fca-result-meta-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
     }
 
     .fca-result-meta-grid > div {
       display: flex;
       flex-direction: column;
       gap: 5px;
-      padding: 9px;
+      padding: 10px;
       background: #f8f5f5;
       border-radius: 5px;
     }
 
     .fca-result-meta-grid span {
       font-size: 11px;
+      font-weight: 700;
       color: #666;
     }
 
     .fca-result-meta-grid strong {
       font-size: 13px;
-      color: #222;
-    }
-
-    .fca-result-meta-grid .fca-status-released {
-      color: #14733d;
-    }
-
-    .fca-result-meta-grid .fca-status-pending {
-      color: #8a4b00;
+      color: #3e0714;
     }
 
     #fcaOfficialResultFooter {
@@ -2851,25 +2838,18 @@ function addOfficialResultStyles() {
       letter-spacing: 2px;
     }
 
-    .fca-footer-line {
-      width: 65px;
-      height: 2px;
-      margin: 13px auto;
-      background: #3e0714;
-    }
-
     #fcaOfficialResultFooter p {
-      margin: 8px 0;
-      font-size: 12px;
+      margin: 12px 0;
+      font-size: 13px;
       font-weight: 800;
       letter-spacing: 1px;
     }
 
     #fcaOfficialResultFooter small {
       display: block;
-      margin-top: 5px;
+      margin-top: 7px;
       font-size: 10px;
-      line-height: 1.5;
+      line-height: 1.6;
     }
 
     #fcaOfficialResultFooter .fca-footer-warning {
@@ -2881,11 +2861,33 @@ function addOfficialResultStyles() {
       flex-wrap: wrap;
       gap: 10px;
       margin-top: 20px;
+      padding: 15px 0;
+    }
+
+    .results-actions button {
+      flex: 1 1 150px;
+      min-height: 42px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      background: #3e0714;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .results-actions button:hover {
+      opacity: 0.9;
     }
 
     @media (max-width: 600px) {
       .fca-result-meta-grid {
         grid-template-columns: 1fr;
+      }
+
+      .results-actions {
+        flex-direction: column;
       }
 
       .results-actions button {
@@ -2923,21 +2925,24 @@ function addOfficialResultStyles() {
         display: none !important;
       }
 
+      #printableResult tr,
+      #fcaOfficialResultFooter,
+      #fcaOfficialResultMeta {
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
       #fcaOfficialResultMeta,
       #fcaOfficialResultFooter {
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
-      }
-
-      #printableResult tr {
-        page-break-inside: avoid;
-        break-inside: avoid;
       }
     }
   `;
 
   document.head.appendChild(style);
 }
+
 
 
 /* =========================================================

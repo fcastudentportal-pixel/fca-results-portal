@@ -2448,11 +2448,6 @@ function downloadResult() {
 /* =========================================================
    OFFICIAL RESULT DETAILS, PRINT AND EMAIL
 ========================================================= */
-
-
-
-
-
 function ensureOfficialResultElements() {
   const academicYear = document.getElementById("resultAcademicYear");
   const term = document.getElementById("resultTerm");
@@ -2470,11 +2465,6 @@ function ensureOfficialResultElements() {
     assessment.textContent = selectedAssessmentType;
   }
 }
-
-
-
-
-
   // =======================================================
   // OFFICIAL SCHOOL FOOTER
   // =======================================================

@@ -181,8 +181,9 @@ function attachEvents() {
   document.getElementById("printResultBtn")
   ?.addEventListener("click", printResult);
 
-document.getElementById("emailSummaryBtn")
-  ?.addEventListener("click", emailResultSummary);
+document
+  .getElementById("shareSummaryBtn")
+  ?.addEventListener("click", shareResultPDF);
 
   dom.releaseResultsBtn?.addEventListener(
     "click",

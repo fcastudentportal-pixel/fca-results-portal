@@ -2487,6 +2487,7 @@ function downloadResult() {
 
 
 
+
 function ensureOfficialResultElements() {
   const academicYear = document.getElementById("resultAcademicYear");
   const term = document.getElementById("resultTerm");
@@ -2504,6 +2505,7 @@ function ensureOfficialResultElements() {
     assessment.textContent = selectedAssessmentType;
   }
 }
+
 
 
 

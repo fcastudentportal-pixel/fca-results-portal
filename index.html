@@ -102,6 +102,133 @@
           </button>
       </form>
     </section>
+    
+    <!-- STUDENT RESULTS REPORT -->
+    <section id="portalView" class="hidden">
+
+      <div class="report-card">
+
+        <div class="report-heading">
+          <img
+            src="fca-logo.png"
+            alt="First Class Academy Logo"
+            class="report-logo">
+
+          <div class="report-heading-copy">
+            <div class="eyebrow">OFFICIAL STUDENT REPORT</div>
+            <h2>FIRST CLASS ACADEMY</h2>
+            <p>SKILLS KNOWLEDGE INNOVATION</p>
+          </div>
+
+          <div class="report-year" id="reportYear">—</div>
+        </div>
+
+        <div class="student-summary">
+
+          <div class="student-identity">
+            <span class="field-label">STUDENT NAME</span>
+            <h3 id="studentName">—</h3>
+            <p id="studentInfo">—</p>
+          </div>
+
+          <div class="summary-grid">
+
+            <div>
+              <span class="field-label">STUDENT ID</span>
+              <strong id="summaryStudentId">—</strong>
+            </div>
+
+            <div>
+              <span class="field-label">CLASS</span>
+              <strong id="summaryClass">—</strong>
+            </div>
+
+            <div>
+              <span class="field-label">GENDER</span>
+              <strong id="summaryGender">—</strong>
+            </div>
+
+            <div>
+              <span class="field-label">SUBJECTS TAKEN</span>
+              <strong id="studentSubjectCount">—</strong>
+            </div>
+
+            <div>
+              <span class="field-label">CLASS POSITION</span>
+              <strong id="studentPosition">—</strong>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="section-title-row">
+          <h3>Academic Performance</h3>
+          <span class="term-label" id="termLabel">—</span>
+        </div>
+
+        <p id="assessmentLabel" class="muted">—</p>
+
+        <div class="table-wrap">
+          <table id="resultsTable">
+            <thead>
+              <tr>
+                <th>Subject</th>
+                <th>Saved Mark</th>
+                <th>Saved Grade</th>
+                <th>Teacher's Remark</th>
+                <th>Paper Marks</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td colspan="5">Log in to view your results.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="overall-panel">
+          <div>
+            <span class="field-label">OVERALL RESULT</span>
+            <span id="overallResult" class="result-status">—</span>
+          </div>
+
+          <div>
+            <span class="field-label">AGGREGATE POINTS</span>
+            <strong id="studentAggregate">—</strong>
+          </div>
+
+          <div>
+            <span class="field-label">OFFICIAL AGGREGATE</span>
+            <strong id="aggregateFooter">—</strong>
+          </div>
+        </div>
+
+        <div class="actions portal-actions">
+          <button type="button" class="primary" id="downloadPdfBtn">
+            Download Results PDF
+          </button>
+
+          <button type="button" class="secondary" id="printBtn">
+            Print Results
+          </button>
+
+          <button type="button" class="secondary" id="emailBtn">
+            Email Summary
+          </button>
+
+          <button type="button" class="secondary" id="logoutBtn">
+            Back to Login
+          </button>
+        </div>
+
+        <p class="report-footnote">
+          This is an official First Class Academy student results report.
+        </p>
+
+      </div>
+    </section>
 
   </main>
   <!-- FOOTER -->

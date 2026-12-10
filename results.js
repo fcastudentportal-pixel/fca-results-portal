@@ -2487,7 +2487,6 @@ function downloadResult() {
 
 
 function ensureOfficialResultElements() {
-  // Update the academic information already present in results.html.
   const academicYear = document.getElementById("resultAcademicYear");
   const term = document.getElementById("resultTerm");
   const assessment = document.getElementById("resultAssessment");
@@ -2503,24 +2502,8 @@ function ensureOfficialResultElements() {
   if (assessment) {
     assessment.textContent = selectedAssessmentType;
   }
-
-  // Keep the existing official footer in results.html.
-  // Do not create another footer.
-
-  // Keep the existing four buttons in results.html.
-  // Do not create another button container.
-
-  // Connect the existing Back to Students button.
-  const backButton = document.getElementById("overallBackBtn");
-
-  if (backButton && backButton.dataset.fcaBound !== "true") {
-    backButton.addEventListener("click", showStudents);
-    backButton.dataset.fcaBound = "true";
-  }
-
-  // Preserve the existing result styling and print styles.
-  addOfficialResultStyles();
 }
+
 
 
   // =======================================================

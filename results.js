@@ -2466,38 +2466,7 @@ function ensureOfficialResultElements() {
     assessment.textContent = selectedAssessmentType;
   }
 }
-  // =======================================================
-  // OFFICIAL SCHOOL FOOTER
-  // =======================================================
-
-  let footer = document.getElementById("fcaOfficialResultFooter");
-
-  if (!footer) {
-    footer = document.createElement("footer");
-    footer.id = "fcaOfficialResultFooter";
-  }
-
-  footer.innerHTML = `
-    <div class="fca-footer-school">
-      FIRST CLASS ACADEMY
-    </div>
-
-    <div class="fca-footer-motto">
-      SKILLS KNOWLEDGE INNOVATION
-    </div>
-
-    <p>OFFICIAL STUDENT RESULTS</p>
-
-    <small>
-      This document represents the academic results recorded
-      by First Class Academy for the assessment indicated above.
-    </small>
-
-    <small class="fca-footer-warning">
-      Any alteration or unauthorised reproduction of this
-      document is not permitted.
-    </small>
-  `;
+  
 /* =========================================================
    PRINT RESULT
 ========================================================= */

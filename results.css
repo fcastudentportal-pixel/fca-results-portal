@@ -2558,3 +2558,19 @@ gap: 14px;
     font-size: 12px !important;
   }
 }
+/* FCA SHARE RESULTS BUTTON FIX */
+
+#shareSummaryBtn {
+  position: relative;
+  z-index: 5;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#shareSummaryBtn:disabled {
+  opacity: 0.6;
+  cursor: wait !important;
+}

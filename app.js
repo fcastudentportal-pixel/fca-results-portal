@@ -231,30 +231,29 @@ document.addEventListener("DOMContentLoaded", () => {
     const table = makeElement("table", "official-results-table");
     const thead = document.createElement("thead");
     const headerRow = document.createElement("tr");
-    ["#", "Subject", "Percentage / Mark", "Subject Position", "Grade", "Classification"].forEach(label => {
-      headerRow.appendChild(makeElement("th", "", label));
-    });
-    thead.appendChild(headerRow);
+    ["#", "Subject", "Mark (%)", "Position", "Grade", "Classification"]
+  .forEach(label => {
+    headerRow.appendChild(makeElement("th", "", label));
+  });
 
-    const tbody = document.createElement("tbody");
-    results.forEach((result, index) => {
-      const row = document.createElement("tr");
-      const percentageOrMark = result.percentage ?? result.mark;
-      const position = getPositionText(result.subject_position);
-      const grade = result.grade ?? result.saved_grade;
-      const classification = result.classification ?? result.grade_classification;
+const tbody = document.createElement("tbody");
 
-      [
-        index + 1,
-        result.subject || result.subject_name || "—",
-        valueOrDash(percentageOrMark),
-        position,
-        valueOrDash(grade),
-        valueOrDash(classification)
-      ].forEach(value => row.appendChild(makeElement("td", "", value)));
+results.forEach((result, index) => {
+  const row = document.createElement("tr");
 
-      tbody.appendChild(row);
-    });
+  [
+    index + 1,
+    result.subject || "—",
+    valueOrDash(result.mark),
+    getPositionText(result.subject_position),
+    valueOrDash(result.grade),
+    valueOrDash(result.classification)
+  ].forEach(value => {
+    row.appendChild(makeElement("td", "", value));
+  });
+
+  tbody.appendChild(row);
+});
 
     table.append(thead, tbody);
     wrap.appendChild(table);

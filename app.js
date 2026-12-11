@@ -299,22 +299,30 @@ results.forEach((result, index) => {
     }
 
     const banner = makeElement("div", "overall-banner");
-    const statusBlock = document.createElement("div");
-    const rawStatus = overall.status || overall.result_status || "Not Available";
-    const displayStatus = String(rawStatus).toUpperCase() === "PASS" ? "Passed" :
-      String(rawStatus).toUpperCase() === "FAIL" ? "Not Passed" : rawStatus;
 
-    statusBlock.append(
-      makeElement("span", "overall-caption", "Overall Result"),
-      makeElement("span", "overall-status", displayStatus)
-    );
+const statusBlock = document.createElement("div");
+const rawStatus = String(overall.status || "Not Available").toUpperCase();
 
-    const aggregate = overall.aggregate ?? overall.aggregate_points ?? overall.points;
-    const pointsText = aggregate !== null && aggregate !== undefined && aggregate !== ""
-      ? `PASS/RESULT — ${aggregate} POINTS`
-      : "OFFICIAL RESULT";
-    banner.append(statusBlock, makeElement("strong", "overall-points", pointsText));
-    documentCard.appendChild(banner);
+const displayStatus = rawStatus === "PASS" ? "PASS" :
+  rawStatus === "FAIL" ? "FAIL" : rawStatus;
+
+statusBlock.append(
+  makeElement("span", "overall-caption", "OVERALL RESULT"),
+  makeElement("span", "overall-status", displayStatus)
+);
+
+const aggregate = overall.aggregate ?? overall.aggregate_points ?? overall.points;
+
+const pointsText = aggregate !== null && aggregate !== undefined
+  ? `${aggregate} POINTS`
+  : "—";
+
+banner.append(
+  statusBlock,
+  makeElement("strong", "overall-points", pointsText)
+);
+
+documentCard.appendChild(banner);
 
     const footer = makeElement("div", "document-footer");
     footer.append(

@@ -268,8 +268,8 @@ results.forEach((result, index) => {
     const header = makeElement("div", "results-document-header");
     const titleBlock = document.createElement("div");
     titleBlock.append(
-      makeElement("p", "document-kicker", "ACADEMIC PERFORMANCE"),
-      makeElement("h2", "", "Student Results")
+      makeElement("p", "document-kicker", "FIRST CLASS ACADEMY"),
+makeElement("h2", "", "OFFICIAL STUDENT RESULTS")
     );
 
     const logo = document.createElement("img");

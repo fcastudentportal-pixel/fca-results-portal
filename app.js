@@ -347,7 +347,7 @@ documentCard.appendChild(banner);
     const studentId = (target.querySelector(".student-summary .summary-cell:nth-child(2) .summary-value")?.textContent || "student")
       .replace(/[^a-z0-9_-]/gi, "-");
     const options = {
-      margin: [8, 8, 8, 8],
+      margin: [4, 5, 4, 5],
       filename: `FCA-Results-${studentId}.pdf`,
       image: { type: "jpeg", quality: 0.98 },
       html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff" },

@@ -80,6 +80,7 @@ let selectedAssessmentType = "End-of-Term";
 let resultsAreReleased = false;
 let releaseRequestInProgress = false;
 let releaseStatusAvailable = false;
+let pendingReleaseValue = null;
 
 let globalMessageTimer = null;
 

@@ -207,10 +207,34 @@ document.addEventListener("click", function(event) {
   shareResultPDF();
 
 });
-  dom.releaseResultsBtn?.addEventListener(
-    "click",
-    toggleResultsRelease
-  );
+  // RESULTS RELEASE / WITHDRAWAL SECURITY
+dom.releaseResultsBtn?.addEventListener(
+  "click",
+  toggleResultsRelease
+);
+
+// Security form
+dom.resultsSecurityForm?.addEventListener(
+  "submit",
+  authorizeResultsRelease
+);
+
+// Close and cancel
+dom.resultsSecurityCloseBtn?.addEventListener(
+  "click",
+  closeResultsSecurityModal
+);
+
+dom.resultsSecurityCancelBtn?.addEventListener(
+  "click",
+  closeResultsSecurityModal
+);
+
+// Password visibility
+dom.resultsPasswordToggle?.addEventListener(
+  "click",
+  toggleResultsPasswordVisibility
+);
 }
 
 function hideResultsEntry() {

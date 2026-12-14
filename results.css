@@ -2574,3 +2574,11 @@ gap: 14px;
   opacity: 0.6;
   cursor: wait !important;
 }
+/* FCA RESULTS SECURITY */
+
+#resultsSecurityForm > label {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 18px;
+  font-weight: 750;
+}

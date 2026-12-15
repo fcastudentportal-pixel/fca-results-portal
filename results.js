@@ -137,7 +137,20 @@ function cacheDom() {
     "overallResult", "overallResultDetails", "saveResultsBtn",
     "saveMessage", "globalMessage",
     "resultsReleasePanel", "releaseStatusText",
-    "releaseStatusBadge", "releaseResultsBtn", "releaseMessage"
+    "releaseStatusBadge", "releaseResultsBtn", "releaseMessage",
+    "resultsSecurityModal",
+"resultsSecurityTitle",
+"resultsSecurityDescription",
+"resultsSecurityTargetLabel",
+"resultsSecurityTarget",
+"resultsSecurityWarning",
+"resultsSecurityForm",
+"resultsTechnicianPassword",
+"resultsPasswordToggle",
+"resultsSecurityError",
+"resultsSecurityCloseBtn",
+"resultsSecurityCancelBtn",
+"resultsSecurityConfirmBtn"
   ].forEach(id => {
     dom[id] = document.getElementById(id);
   });

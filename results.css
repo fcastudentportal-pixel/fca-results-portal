@@ -2582,3 +2582,535 @@ gap: 14px;
   font-size: 18px;
   font-weight: 750;
 }
+
+/* =========================================================
+   FCA SECURITY MODAL
+   RESULTS RELEASE / WITHDRAWAL
+   Matching the Delete Student security design
+========================================================= */
+
+#resultsSecurityModal.delete-modal {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99999 !important;
+
+  display: none;
+
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: 100% !important;
+  height: 100% !important;
+
+  padding: 20px !important;
+  box-sizing: border-box !important;
+
+  background: rgba(28, 13, 18, 0.58) !important;
+
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+
+  overflow-y: auto !important;
+}
+
+/* Modal container */
+
+#resultsSecurityModal .delete-modal-box {
+  position: relative !important;
+
+  width: 100% !important;
+  max-width: 500px !important;
+
+  max-height: calc(100vh - 40px) !important;
+  overflow-y: auto !important;
+
+  margin: auto !important;
+  padding: 32px 24px 24px !important;
+
+  box-sizing: border-box !important;
+
+  background: #ffffff !important;
+
+  border: 1px solid #eee8df !important;
+  border-radius: 22px !important;
+
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.22) !important;
+
+  text-align: center !important;
+
+  animation: fcaSecurityAppear 0.25s ease-out;
+}
+
+/* Entrance animation */
+
+@keyframes fcaSecurityAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Close button */
+
+#resultsSecurityModal .security-close-btn {
+  position: absolute !important;
+
+  top: 16px !important;
+  right: 16px !important;
+
+  width: 42px !important;
+  height: 42px !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  padding: 0 !important;
+
+  border: none !important;
+  border-radius: 50% !important;
+
+  background: #f5f4f1 !important;
+  color: #343434 !important;
+
+  font-size: 27px !important;
+  line-height: 1 !important;
+
+  cursor: pointer !important;
+  transition: 0.2s ease !important;
+}
+
+#resultsSecurityModal .security-close-btn:hover {
+  background: #eae6df !important;
+  color: #570d20 !important;
+}
+
+/* FCA logo */
+
+#resultsSecurityModal .security-brand {
+  display: flex !important;
+
+  justify-content: center !important;
+  align-items: center !important;
+
+  width: 100% !important;
+
+  margin: 0 auto 12px !important;
+}
+
+#resultsSecurityModal .security-brand img {
+  display: block !important;
+
+  width: 76px !important;
+  height: 76px !important;
+
+  max-width: 76px !important;
+  max-height: 76px !important;
+
+  object-fit: contain !important;
+
+  margin: 0 auto !important;
+  padding: 0 !important;
+
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+/* Security eyebrow */
+
+#resultsSecurityModal .security-eyebrow {
+  margin: 0 0 7px !important;
+
+  color: #8d7b43 !important;
+
+  font-size: 11px !important;
+  font-weight: 800 !important;
+
+  letter-spacing: 3px !important;
+  text-transform: uppercase !important;
+}
+
+/* Modal heading */
+
+#resultsSecurityModal .security-title {
+  margin: 0 0 10px !important;
+
+  color: #570d20 !important;
+
+  font-family: Georgia, "Times New Roman", serif !important;
+
+  font-size: 29px !important;
+  font-weight: 500 !important;
+
+  line-height: 1.25 !important;
+}
+
+/* Description */
+
+#resultsSecurityModal .security-description {
+  max-width: 390px !important;
+
+  margin: 0 auto 22px !important;
+
+  color: #777777 !important;
+
+  font-size: 13px !important;
+  line-height: 1.7 !important;
+}
+
+/* Selected results information */
+
+#resultsSecurityModal .security-target {
+  display: flex !important;
+
+  flex-direction: column !important;
+  align-items: center !important;
+
+  gap: 9px !important;
+
+  width: 100% !important;
+
+  margin: 0 0 14px !important;
+  padding: 20px 16px !important;
+
+  box-sizing: border-box !important;
+
+  background: #f7f1df !important;
+
+  border: 1px solid #eadfbd !important;
+  border-radius: 16px !important;
+}
+
+#resultsSecurityModal .security-target span {
+  color: #88816f !important;
+
+  font-size: 10px !important;
+  font-weight: 800 !important;
+
+  letter-spacing: 1.2px !important;
+  text-transform: uppercase !important;
+}
+
+#resultsSecurityModal .security-target strong {
+  color: #570d20 !important;
+
+  font-size: 17px !important;
+  font-weight: 800 !important;
+
+  line-height: 1.5 !important;
+  overflow-wrap: anywhere !important;
+}
+
+/* Warning information */
+
+#resultsSecurityModal .security-warning {
+  margin: 0 0 20px !important;
+  padding: 13px 15px !important;
+
+  background: #fff6f5 !important;
+
+  border: 1px solid #ead1d0 !important;
+  border-radius: 12px !important;
+
+  color: #875c5c !important;
+
+  font-size: 12px !important;
+  line-height: 1.65 !important;
+
+  text-align: left !important;
+}
+
+/* Form */
+
+#resultsSecurityModal form {
+  width: 100% !important;
+  margin: 0 !important;
+
+  text-align: left !important;
+}
+
+#resultsSecurityModal form label {
+  display: block !important;
+
+  margin: 0 0 9px !important;
+
+  color: #383838 !important;
+
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+/* Password input wrapper */
+
+#resultsSecurityModal .security-password-wrapper {
+  position: relative !important;
+
+  display: flex !important;
+  align-items: center !important;
+
+  width: 100% !important;
+  min-height: 54px !important;
+
+  box-sizing: border-box !important;
+
+  background: #ffffff !important;
+
+  border: 1.5px solid #d8c991 !important;
+  border-radius: 13px !important;
+
+  transition: border-color 0.2s, box-shadow 0.2s !important;
+}
+
+#resultsSecurityModal .security-password-wrapper:focus-within {
+  border-color: #8c7432 !important;
+
+  box-shadow: 0 0 0 3px rgba(190, 163, 91, 0.15) !important;
+}
+
+#resultsSecurityModal #resultsTechnicianPassword {
+  flex: 1 !important;
+
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 52px !important;
+
+  margin: 0 !important;
+  padding: 0 12px 0 16px !important;
+
+  box-sizing: border-box !important;
+
+  border: none !important;
+  outline: none !important;
+
+  background: transparent !important;
+
+  color: #333333 !important;
+
+  font-family: inherit !important;
+  font-size: 14px !important;
+
+  box-shadow: none !important;
+}
+
+#resultsSecurityModal #resultsTechnicianPassword::placeholder {
+  color: #999999 !important;
+}
+
+/* Password visibility button */
+
+#resultsSecurityModal .security-password-toggle {
+  flex: 0 0 48px !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: 48px !important;
+  height: 48px !important;
+
+  margin: 0 3px 0 0 !important;
+  padding: 10px !important;
+
+  border: none !important;
+  border-radius: 10px !important;
+
+  background: transparent !important;
+  color: #777777 !important;
+
+  cursor: pointer !important;
+}
+
+#resultsSecurityModal .security-password-toggle:hover {
+  color: #570d20 !important;
+  background: #f8f4ed !important;
+}
+
+#resultsSecurityModal .security-password-toggle svg {
+  display: block !important;
+
+  width: 22px !important;
+  height: 22px !important;
+}
+
+#resultsSecurityModal .security-eye-closed {
+  display: none !important;
+}
+
+/* Error message */
+
+#resultsSecurityModal .delete-error {
+  min-height: 0 !important;
+
+  margin: 8px 0 0 !important;
+
+  color: #b42332 !important;
+
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+}
+
+/* Action buttons */
+
+#resultsSecurityModal .delete-modal-actions {
+  display: flex !important;
+
+  align-items: center !important;
+  justify-content: space-between !important;
+
+  gap: 12px !important;
+
+  width: 100% !important;
+
+  margin: 25px 0 0 !important;
+}
+
+#resultsSecurityModal .delete-modal-actions button {
+  flex: 1 1 0 !important;
+
+  min-width: 0 !important;
+  min-height: 55px !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  margin: 0 !important;
+  padding: 12px 10px !important;
+
+  border-radius: 13px !important;
+
+  font-family: inherit !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+
+  cursor: pointer !important;
+
+  transition: 0.2s ease !important;
+}
+
+/* Cancel */
+
+#resultsSecurityModal .delete-cancel-btn {
+  background: #ffffff !important;
+
+  color: #444444 !important;
+
+  border: 1.5px solid #dedede !important;
+}
+
+#resultsSecurityModal .delete-cancel-btn:hover {
+  background: #f7f7f7 !important;
+  border-color: #bdbdbd !important;
+}
+
+/* Authorize */
+
+#resultsSecurityModal .delete-confirm-btn {
+  background: #650d27 !important;
+
+  color: #ffffff !important;
+
+  border: 1.5px solid #650d27 !important;
+
+  box-shadow: 0 4px 10px rgba(101, 13, 39, 0.12) !important;
+}
+
+#resultsSecurityModal .delete-confirm-btn:hover {
+  background: #4c091c !important;
+  border-color: #4c091c !important;
+  transform: translateY(-1px);
+}
+
+#resultsSecurityModal .delete-confirm-btn:disabled {
+  opacity: 0.6 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+}
+
+/* =========================================================
+   MOBILE RESPONSIVENESS
+========================================================= */
+
+@media (max-width: 600px) {
+
+  #resultsSecurityModal.delete-modal {
+    padding: 16px !important;
+  }
+
+  #resultsSecurityModal .delete-modal-box {
+    max-width: 100% !important;
+
+    max-height: calc(100dvh - 32px) !important;
+
+    padding: 28px 20px 20px !important;
+
+    border-radius: 19px !important;
+  }
+
+  #resultsSecurityModal .security-brand img {
+    width: 68px !important;
+    height: 68px !important;
+  }
+
+  #resultsSecurityModal .security-title {
+    font-size: 26px !important;
+  }
+
+  #resultsSecurityModal .security-description {
+    font-size: 12px !important;
+  }
+
+  #resultsSecurityModal .security-target {
+    padding: 17px 12px !important;
+  }
+
+  #resultsSecurityModal .security-target strong {
+    font-size: 15px !important;
+  }
+
+  #resultsSecurityModal .delete-modal-actions {
+    gap: 9px !important;
+    margin-top: 21px !important;
+  }
+
+  #resultsSecurityModal .delete-modal-actions button {
+    min-height: 51px !important;
+    font-size: 11px !important;
+    padding: 10px 6px !important;
+  }
+
+}
+
+/* Small phones */
+
+@media (max-width: 360px) {
+
+  #resultsSecurityModal.delete-modal {
+    padding: 10px !important;
+  }
+
+  #resultsSecurityModal .delete-modal-box {
+    padding: 25px 15px 18px !important;
+  }
+
+  #resultsSecurityModal .security-title {
+    font-size: 23px !important;
+  }
+
+  #resultsSecurityModal .delete-modal-actions {
+    flex-direction: column !important;
+  }
+
+  #resultsSecurityModal .delete-modal-actions button {
+    width: 100% !important;
+    flex: none !important;
+  }
+
+}

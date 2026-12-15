@@ -219,9 +219,10 @@ document.addEventListener("click", function(event) {
 
   shareResultPDF();
 
-});
-  dom.releaseResultsBtn?.addEventListener
-
+});dom.releaseResultsBtn?.addEventListener(
+  "click",
+  toggleResultsRelease
+);
 // Security form
 dom.resultsSecurityForm?.addEventListener(
   "submit",

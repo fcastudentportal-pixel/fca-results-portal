@@ -372,7 +372,12 @@ function showReleaseMessage(message, type) {
   dom.releaseMessage.classList.remove("hidden");
 }
 
-async function toggleResultsRelease() {
+/* =========================================================
+   FCA SECURITY — OPEN RELEASE / WITHDRAWAL AUTHORIZATION
+========================================================= */
+
+function toggleResultsRelease() {
+
   if (
     !db ||
     releaseRequestInProgress ||
@@ -381,43 +386,64 @@ async function toggleResultsRelease() {
     return;
   }
 
-  const desiredStatus = !resultsAreReleased;
+  // Determine requested action.
+  pendingReleaseValue = !resultsAreReleased;
 
-  const message = desiredStatus
-    ? "Are you sure you want to release the results?"
-    : "Are you sure you want to withdraw the released results?";
+  const isRelease = pendingReleaseValue === true;
 
-  if (!window.confirm(message)) return;
-
-  releaseRequestInProgress = true;
-  renderReleaseStatus();
-
-  try {
-    resultsAreReleased = await callReleaseFunction(desiredStatus);
-    releaseStatusAvailable = true;
-
-    renderReleaseStatus();
-
-    showReleaseMessage(
-      resultsAreReleased
-        ? "Results have been released successfully."
-        : "Results have been withdrawn successfully.",
-      "success"
-    );
-  } catch (error) {
-    console.error("Could not update results release:", error);
-
-    showReleaseMessage(
-      "Could not update results release. " + getErrorMessage(error),
-      "error"
-    );
-
-    releaseStatusAvailable = false;
-    await loadReleaseStatus();
-  } finally {
-    releaseRequestInProgress = false;
-    renderReleaseStatus();
+  if (dom.resultsSecurityTitle) {
+    dom.resultsSecurityTitle.textContent =
+      isRelease ? "Release Results" : "Withdraw Results";
   }
+
+  if (dom.resultsSecurityDescription) {
+    dom.resultsSecurityDescription.textContent =
+      isRelease
+        ? "Technician authorization is required to release these results."
+        : "Technician authorization is required to withdraw these results.";
+  }
+
+  if (dom.resultsSecurityTargetLabel) {
+    dom.resultsSecurityTargetLabel.textContent =
+      isRelease
+        ? "RESULTS TO RELEASE"
+        : "RESULTS TO WITHDRAW";
+  }
+
+  if (dom.resultsSecurityTarget) {
+    dom.resultsSecurityTarget.textContent =
+      `${selectedAcademicYear} – ${selectedTerm} – ${selectedAssessmentType}`;
+  }
+
+  if (dom.resultsSecurityWarning) {
+    dom.resultsSecurityWarning.textContent =
+      isRelease
+        ? "Only authorize this action if the selected assessment results are ready for publication."
+        : "Withdrawing results will prevent students from viewing the released results.";
+  }
+
+  if (dom.resultsSecurityConfirmBtn) {
+    dom.resultsSecurityConfirmBtn.textContent =
+      isRelease
+        ? "Authorize Release"
+        : "Authorize Withdrawal";
+  }
+
+  if (dom.resultsTechnicianPassword) {
+    dom.resultsTechnicianPassword.value = "";
+    dom.resultsTechnicianPassword.type = "password";
+  }
+
+  if (dom.resultsSecurityError) {
+    dom.resultsSecurityError.textContent = "";
+  }
+
+  if (dom.resultsSecurityModal) {
+    dom.resultsSecurityModal.style.display = "flex";
+    dom.resultsSecurityModal.setAttribute("aria-hidden", "false");
+  }
+
+  dom.resultsTechnicianPassword?.focus();
 }
 /* =========================================================
    LOAD DATA

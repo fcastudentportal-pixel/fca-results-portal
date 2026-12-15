@@ -578,17 +578,13 @@ async function authorizeResultsRelease(event) {
    SECURITY MODAL CONTROLS
 ========================================================= */
 
-function closeResultsSecurityModal() {
+function closeResultsSecurityModal(force = false) {
 
-  if (releaseRequestInProgress) return;
+  if (releaseRequestInProgress && !force) return;
 
   if (dom.resultsSecurityModal) {
     dom.resultsSecurityModal.style.display = "none";
-
-    dom.resultsSecurityModal.setAttribute(
-      "aria-hidden",
-      "true"
-    );
+    dom.resultsSecurityModal.setAttribute("aria-hidden", "true");
   }
 
   if (dom.resultsTechnicianPassword) {
@@ -601,7 +597,6 @@ function closeResultsSecurityModal() {
   }
 
   pendingReleaseValue = null;
-
 }
 
 

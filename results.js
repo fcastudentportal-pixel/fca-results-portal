@@ -1662,13 +1662,21 @@ function getSubjectsForStudent(student) {
   );
 }
 
+
 function extractStudentSubjectIds(student) {
+  if (!student) return [];
+
   for (const field of [
-    "subject_ids", "subjects", "selected_subjects", "subjects_taken"
+    "subject_ids",
+    "subjects",
+    "selected_subjects",
+    "subjects_taken"
   ]) {
     let value = student[field];
 
-    if (value === null || value === undefined) continue;
+    if (value === null || value === undefined || value === "") {
+      continue;
+    }
 
     if (typeof value === "string") {
       try {
@@ -1680,23 +1688,30 @@ function extractStudentSubjectIds(student) {
       }
     }
 
-    if (Array.isArray(value)) {
-      return value.map(item => {
-        if (item && typeof item === "object") {
-          return item.id ||
-            item.subject_id ||
-            item.subject_name ||
-            item.name ||
-            item.subject;
-        }
+    if (!Array.isArray(value)) continue;
 
-        return item;
-      }).filter(Boolean);
-    }
+    const subjects = value.map(item => {
+      if (item && typeof item === "object") {
+        return item.id ??
+          item.subject_id ??
+          item.subject_name ??
+          item.name ??
+          item.subject;
+      }
+
+      return item;
+    }).filter(item =>
+      item !== null &&
+      item !== undefined &&
+      String(item).trim() !== ""
+    );
+
+    if (subjects.length) return subjects;
   }
 
   return [];
 }
+
 
 /* =========================================================
    OVERALL CALCULATIONS

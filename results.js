@@ -446,6 +446,214 @@ function toggleResultsRelease() {
   dom.resultsTechnicianPassword?.focus();
 }
 /* =========================================================
+   FCA TECHNICIAN PASSWORD VERIFICATION
+========================================================= */
+
+async function verifyResultsTechnicianPassword(password) {
+
+  const { data, error } = await db.rpc(
+    "fca_verify_technician_password",
+    {
+      p_password: password
+    }
+  );
+
+  if (error) {
+    console.error("Technician verification error:", error);
+
+    throw new Error(
+      "Technician verification is not configured correctly. " +
+      getErrorMessage(error)
+    );
+  }
+
+  return (
+    data === true ||
+    (data && data.authorized === true)
+  );
+}
+
+
+/* =========================================================
+   AUTHORIZE RELEASE / WITHDRAWAL
+========================================================= */
+
+async function authorizeResultsRelease(event) {
+
+  event.preventDefault();
+
+  if (
+    pendingReleaseValue === null ||
+    releaseRequestInProgress
+  ) {
+    return;
+  }
+
+  const password =
+    dom.resultsTechnicianPassword?.value.trim();
+
+  if (!password) {
+
+    if (dom.resultsSecurityError) {
+      dom.resultsSecurityError.textContent =
+        "Enter the technician password.";
+    }
+
+    return;
+  }
+
+  const requestedStatus = pendingReleaseValue;
+
+  const isRelease = requestedStatus === true;
+
+  releaseRequestInProgress = true;
+
+  setResultsSecurityBusy(true);
+
+  if (dom.resultsSecurityError) {
+    dom.resultsSecurityError.textContent = "";
+  }
+
+  try {
+
+    // FIRST: Verify technician password.
+    const authorized =
+      await verifyResultsTechnicianPassword(password);
+
+    if (!authorized) {
+      throw new Error("Incorrect technician password.");
+    }
+
+    // SECOND: Perform the requested database action.
+    resultsAreReleased =
+      await callReleaseFunction(requestedStatus);
+
+    releaseStatusAvailable = true;
+
+    renderReleaseStatus();
+
+    closeResultsSecurityModal();
+
+    showReleaseMessage(
+      resultsAreReleased
+        ? "Results have been released successfully."
+        : "Results have been withdrawn successfully.",
+      "success"
+    );
+
+  } catch (error) {
+
+    console.error(
+      "FCA results authorization error:",
+      error
+    );
+
+    if (dom.resultsSecurityError) {
+      dom.resultsSecurityError.textContent =
+        getErrorMessage(error);
+    }
+
+    showReleaseMessage(
+      "The requested action could not be completed.",
+      "error"
+    );
+
+    // Refresh the actual database status.
+    await loadReleaseStatus();
+
+  } finally {
+
+    releaseRequestInProgress = false;
+
+    setResultsSecurityBusy(false);
+
+    renderReleaseStatus();
+
+  }
+}
+
+
+/* =========================================================
+   SECURITY MODAL CONTROLS
+========================================================= */
+
+function closeResultsSecurityModal() {
+
+  if (releaseRequestInProgress) return;
+
+  if (dom.resultsSecurityModal) {
+    dom.resultsSecurityModal.style.display = "none";
+
+    dom.resultsSecurityModal.setAttribute(
+      "aria-hidden",
+      "true"
+    );
+  }
+
+  if (dom.resultsTechnicianPassword) {
+    dom.resultsTechnicianPassword.value = "";
+    dom.resultsTechnicianPassword.type = "password";
+  }
+
+  if (dom.resultsSecurityError) {
+    dom.resultsSecurityError.textContent = "";
+  }
+
+  pendingReleaseValue = null;
+
+}
+
+
+function toggleResultsPasswordVisibility() {
+
+  const input = dom.resultsTechnicianPassword;
+  const button = dom.resultsPasswordToggle;
+
+  if (!input || !button) return;
+
+  const showing = input.type === "text";
+
+  input.type = showing ? "password" : "text";
+
+  button.setAttribute(
+    "aria-label",
+    showing
+      ? "Show technician password"
+      : "Hide technician password"
+  );
+
+  button.setAttribute(
+    "aria-pressed",
+    String(!showing)
+  );
+
+}
+
+
+function setResultsSecurityBusy(busy) {
+
+  if (dom.resultsSecurityConfirmBtn) {
+
+    dom.resultsSecurityConfirmBtn.disabled = busy;
+
+    dom.resultsSecurityConfirmBtn.textContent = busy
+      ? "Verifying..."
+      : pendingReleaseValue
+        ? "Authorize Release"
+        : "Authorize Withdrawal";
+
+  }
+
+  if (dom.resultsSecurityCancelBtn) {
+    dom.resultsSecurityCancelBtn.disabled = busy;
+  }
+
+  if (dom.resultsSecurityCloseBtn) {
+    dom.resultsSecurityCloseBtn.disabled = busy;
+  }
+
+}
+/* =========================================================
    LOAD DATA
 ========================================================= */
 async function loadInitialData() {

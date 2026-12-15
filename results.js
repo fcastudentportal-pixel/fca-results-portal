@@ -232,7 +232,7 @@ dom.resultsSecurityForm?.addEventListener(
 // Close and cancel
 dom.resultsSecurityCloseBtn?.addEventListener(
   "click",
-  closeResultsSecurityModal
+  closeResultsSecurityModal(true);
 );
 
 dom.resultsSecurityCancelBtn?.addEventListener(

@@ -220,11 +220,7 @@ document.addEventListener("click", function(event) {
   shareResultPDF();
 
 });
-  // RESULTS RELEASE / WITHDRAWAL SECURITY
-dom.releaseResultsBtn?.addEventListener(
-  "click",
-  toggleResultsRelease
-);
+  dom.releaseResultsBtn?.addEventListener
 
 // Security form
 dom.resultsSecurityForm?.addEventListener(

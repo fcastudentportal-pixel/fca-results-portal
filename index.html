@@ -1,16 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>First Class Academy Results Portal | FCA</title>
-  <meta name="description" content="First Class Academy Results Portal. Students and parents can access FCA student examination results online using the student ID and Access Password.">
-  <meta name="keywords" content="First Class Academy, FCA, FCA results, student results, school results, examination results">
+  <meta name="description"
+    content="First Class Academy Results Portal. Students and parents can access FCA student examination results online using the student ID and Access Password.">
+  <meta name="keywords"
+    content="First Class Academy, FCA, FCA results, student results, school results, examination results">
   <meta name="author" content="First Class Academy">
   <meta name="robots" content="index, follow">
   <meta name="google-site-verification" content="Q_MEjx8EBJAp28Liwk_UCEKiXy9Sq2qkpsi-0D7mEeg">
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
   <header class="topbar">
     <a class="admin-logo" href="admin-login.html" aria-label="FCA administration login">
@@ -26,7 +30,8 @@
   <main class="container">
     <section id="loginView" class="card login-card">
       <h2>Search Student Results</h2>
-      <p class="muted">Students and parents can access First Class Academy examination results using the Student ID and Access Password.</p>
+      <p class="muted">Students and parents can access First Class Academy examination results using the Student ID and
+        Access Password.</p>
 
       <form id="studentLoginForm">
         <label>
@@ -37,13 +42,21 @@
         <label class="password-label">
           Access Password
           <div class="password-field">
-            <input id="studentPassword" type="password" maxlength="10" placeholder="Enter your access password" autocomplete="current-password" required>
-            <button type="button" id="togglePassword" class="password-toggle" aria-label="Show password" aria-pressed="false">
-              <svg class="eye-icon eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>
+            <input id="studentPassword" type="password" maxlength="10" placeholder="Enter your access password"
+              autocomplete="current-password" required>
+            <button type="button" id="togglePassword" class="password-toggle" aria-label="Show password"
+              aria-pressed="false">
+              <svg class="eye-icon eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+                <circle cx="12" cy="12" r="3" />
               </svg>
-              <svg class="eye-icon eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 4.2A10.9 10.9 0 0 1 12 4c6.5 0 10 8 10 8a17.8 17.8 0 0 1-3.1 4.4"/><path d="M6.6 6.6C3.7 8.5 2 12 2 12s3.5 8 10 8c1.3 0 2.5-.3 3.6-.8"/>
+              <svg class="eye-icon eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 3l18 18" />
+                <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8" />
+                <path d="M9.9 4.2A10.9 10.9 0 0 1 12 4c6.5 0 10 8 10 8a17.8 17.8 0 0 1-3.1 4.4" />
+                <path d="M6.6 6.6C3.7 8.5 2 12 2 12s3.5 8 10 8c1.3 0 2.5-.3 3.6-.8" />
               </svg>
             </button>
           </div>
@@ -51,7 +64,9 @@
 
         <label class="selection-label">
           Academic Year
-          <select id="academicYear" required><option value="2026" selected>2026</option></select>
+          <select id="academicYear" required>
+            <option value="2026" selected>2026</option>
+          </select>
         </label>
 
         <label class="selection-label">
@@ -86,4 +101,5 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <script src="app.js"></script>
 </body>
+
 </html>

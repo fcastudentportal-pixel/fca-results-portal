@@ -16,7 +16,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   let classes = [];
   let fees = [];
 
-  const TERMS = ["Term 1", "Term 2", "Term 3"];
+  const TERMS = [ "Term 1", "Term 2", "Term 3" ];
 
   const STATUS = {
     unpaid: "Not Paid",
@@ -36,7 +36,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       ">": "&gt;",
       '"': "&quot;",
       "'": "&#39;"
-    })[char]);
+    })[ char ]);
   }
 
   function selectedYear() {
@@ -65,7 +65,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     tableBody.innerHTML =
       '<tr><td colspan="5">Loading...</td></tr>';
 
-    const [studentResult, classResult, feeResult] =
+    const [ studentResult, classResult, feeResult ] =
       await Promise.all([
         db.from("students")
           .select(
@@ -122,7 +122,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     const previousYear = yearFilter.value;
 
-    yearFilter.innerHTML = [...years]
+    yearFilter.innerHTML = [ ...years ]
       .sort((a, b) => b - a)
       .map(year =>
         `<option value="${year}">${year}</option>`
@@ -217,10 +217,10 @@ document.addEventListener("DOMContentLoaded", async () => {
       const className = classInfo
         ? classInfo.class_name
         : (
-            student.form_number
-              ? `Form ${student.form_number}`
-              : "Not assigned"
-          );
+          student.form_number
+            ? `Form ${student.form_number}`
+            : "Not assigned"
+        );
 
       return `
         <tr>
@@ -317,7 +317,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     );
 
     if (index >= 0) {
-      fees[index] = data;
+      fees[ index ] = data;
     } else {
       fees.push(data);
     }

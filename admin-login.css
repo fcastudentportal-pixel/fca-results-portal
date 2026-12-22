@@ -1,28 +1,28 @@
-*{
-  box-sizing:border-box;
+* {
+  box-sizing: border-box;
 }
 
-:root{
-  --maroon:#650d22;
-  --gold:#d5b15a;
-  --bg:#f4f2ee;
-  --white:#ffffff;
-  --text:#1d2430;
-  --muted:#6c7480;
-  --border:#cfd4db;
+:root {
+  --maroon: #650d22;
+  --gold: #d5b15a;
+  --bg: #f4f2ee;
+  --white: #ffffff;
+  --text: #1d2430;
+  --muted: #6c7480;
+  --border: #cfd4db;
 }
 
-body{
-  margin:0;
+body {
+  margin: 0;
 
   font-family:
     Arial,
     Helvetica,
     sans-serif;
 
-  background:var(--bg);
+  background: var(--bg);
 
-  color:var(--text);
+  color: var(--text);
 }
 
 
@@ -30,14 +30,14 @@ body{
    LOGIN CONTAINER
 ========================= */
 
-.login-container{
-  min-height:100vh;
+.login-container {
+  min-height: 100vh;
 
-  display:flex;
-  align-items:center;
-  justify-content:center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-  padding:50px;
+  padding: 50px;
 }
 
 
@@ -45,19 +45,19 @@ body{
    LOGIN CARD
 ========================= */
 
-.login-card{
-  width:100%;
-  max-width:900px;
+.login-card {
+  width: 100%;
+  max-width: 900px;
 
-  background:var(--white);
+  background: var(--white);
 
-  padding:60px 80px;
+  padding: 60px 80px;
 
-  border-radius:22px;
+  border-radius: 22px;
 
-  text-align:center;
+  text-align: center;
 
-  border:1px solid #ddd8d2;
+  border: 1px solid #ddd8d2;
 
   box-shadow:
     0 15px 45px #00000014;
@@ -68,11 +68,11 @@ body{
    LARGE DESKTOP
 ========================= */
 
-@media (min-width:1200px){
+@media (min-width:1200px) {
 
-  .login-card{
-    max-width:950px;
-    padding:70px 100px;
+  .login-card {
+    max-width: 950px;
+    padding: 70px 100px;
   }
 
 }
@@ -82,16 +82,16 @@ body{
    MOBILE
 ========================= */
 
-@media (max-width:600px){
+@media (max-width:600px) {
 
-  .login-container{
-    padding:20px;
+  .login-container {
+    padding: 20px;
   }
 
-  .login-card{
-    max-width:100%;
-    padding:35px 25px;
-    border-radius:18px;
+  .login-card {
+    max-width: 100%;
+    padding: 35px 25px;
+    border-radius: 18px;
   }
 
 }
@@ -101,17 +101,17 @@ body{
    FCA LOGO
 ========================= */
 
-.fca-logo{
+.fca-logo {
 
-  width:100px;
+  width: 100px;
 
-  height:100px;
+  height: 100px;
 
-  object-fit:contain;
+  object-fit: contain;
 
-  display:block;
+  display: block;
 
-  margin:0 auto 18px;
+  margin: 0 auto 18px;
 }
 
 
@@ -119,15 +119,15 @@ body{
    EYEBROW
 ========================= */
 
-.eyebrow{
+.eyebrow {
 
-  color:var(--maroon);
+  color: var(--maroon);
 
-  font-size:11px;
+  font-size: 11px;
 
-  letter-spacing:4px;
+  letter-spacing: 4px;
 
-  font-weight:bold;
+  font-weight: bold;
 }
 
 
@@ -135,16 +135,16 @@ body{
    TITLE
 ========================= */
 
-h1{
+h1 {
 
   font:
     30px Georgia,
     "Times New Roman",
     serif;
 
-  color:var(--maroon);
+  color: var(--maroon);
 
-  margin:8px 0;
+  margin: 8px 0;
 }
 
 
@@ -152,9 +152,9 @@ h1{
    SUBTITLE
 ========================= */
 
-.subtitle{
+.subtitle {
 
-  color:var(--muted);
+  color: var(--muted);
 
   margin:
     0 0 28px;
@@ -165,13 +165,13 @@ h1{
    LABEL
 ========================= */
 
-label{
+label {
 
-  display:block;
+  display: block;
 
-  text-align:left;
+  text-align: left;
 
-  font-weight:bold;
+  font-weight: bold;
 
   margin:
     16px 0 7px;
@@ -182,40 +182,40 @@ label{
    INPUT
 ========================= */
 
-input{
+input {
 
-  width:100%;
+  width: 100%;
 
-  display:block;
+  display: block;
 
-  padding:13px;
+  padding: 13px;
 
   border:
     1px solid var(--border);
 
-  border-radius:9px;
+  border-radius: 9px;
 
-  font-size:16px;
+  font-size: 16px;
 
-  font-family:Arial,Helvetica,sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
 
-  background:#fff;
+  background: #fff;
 
-  color:var(--text);
+  color: var(--text);
 }
 
 
-input::placeholder{
+input::placeholder {
 
-  color:#9aa1aa;
+  color: #9aa1aa;
 }
 
 
-input:focus{
+input:focus {
 
-  outline:none;
+  outline: none;
 
-  border-color:var(--maroon);
+  border-color: var(--maroon);
 
   box-shadow:
     0 0 0 2px #650d2215;
@@ -226,17 +226,17 @@ input:focus{
    PASSWORD WRAPPER
 ========================= */
 
-.password-wrapper{
+.password-wrapper {
 
-  position:relative;
+  position: relative;
 
-  width:100%;
+  width: 100%;
 }
 
 
-.password-wrapper input{
+.password-wrapper input {
 
-  padding-right:52px;
+  padding-right: 52px;
 }
 
 
@@ -244,73 +244,72 @@ input:focus{
    PASSWORD TOGGLE
 ========================= */
 
-.password-toggle{
+.password-toggle {
 
-  position:absolute;
+  position: absolute;
 
-  right:7px;
+  right: 7px;
 
-  top:50%;
+  top: 50%;
 
   transform:
     translateY(-50%);
 
-  width:40px;
+  width: 40px;
 
-  height:40px;
+  height: 40px;
 
-  border:0;
+  border: 0;
 
-  background:transparent;
+  background: transparent;
 
-  padding:0;
+  padding: 0;
 
-  margin:0;
+  margin: 0;
 
-  display:flex;
+  display: flex;
 
-  align-items:center;
+  align-items: center;
 
-  justify-content:center;
+  justify-content: center;
 
-  cursor:pointer;
+  cursor: pointer;
 
-  font-size:20px;
+  font-size: 20px;
 
-  color:var(--muted);
+  color: var(--muted);
 
-  border-radius:7px;
+  border-radius: 7px;
 }
 
 
-.password-toggle:hover{
+.password-toggle:hover {
 
-  color:var(--maroon);
+  color: var(--maroon);
 
-  background:#650d2208;
+  background: #650d2208;
 }
 
 
-.password-toggle:active{
+.password-toggle:active {
 
   transform:
-    translateY(-50%)
-    scale(.95);
+    translateY(-50%) scale(.95);
 }
 
 
-.password-toggle:focus{
+.password-toggle:focus {
 
-  outline:none;
+  outline: none;
 }
 
 
-.password-toggle:focus-visible{
+.password-toggle:focus-visible {
 
   outline:
     2px solid var(--gold);
 
-  outline-offset:2px;
+  outline-offset: 2px;
 }
 
 
@@ -318,49 +317,49 @@ input:focus{
    LOGIN BUTTON
 ========================= */
 
-.login-btn{
+.login-btn {
 
-  width:100%;
+  width: 100%;
 
-  border:0;
+  border: 0;
 
-  border-radius:9px;
+  border-radius: 9px;
 
-  padding:14px;
+  padding: 14px;
 
-  background:var(--maroon);
+  background: var(--maroon);
 
-  color:#fff;
+  color: #fff;
 
-  font-size:16px;
+  font-size: 16px;
 
-  font-weight:bold;
+  font-weight: bold;
 
-  font-family:Arial,Helvetica,sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
 
-  cursor:pointer;
+  cursor: pointer;
 
-  margin-top:20px;
+  margin-top: 20px;
 }
 
 
-.login-btn:hover{
+.login-btn:hover {
 
-  opacity:.9;
+  opacity: .9;
 }
 
 
-.login-btn:active{
+.login-btn:active {
 
-  transform:scale(.99);
+  transform: scale(.99);
 }
 
 
-.login-btn:disabled{
+.login-btn:disabled {
 
-  opacity:.7;
+  opacity: .7;
 
-  cursor:not-allowed;
+  cursor: not-allowed;
 }
 
 
@@ -368,24 +367,24 @@ input:focus{
    MESSAGE
 ========================= */
 
-.message{
+.message {
 
-  min-height:20px;
+  min-height: 20px;
 
-  color:#a40020;
+  color: #a40020;
 
-  font-size:14px;
+  font-size: 14px;
 
-  line-height:1.4;
+  line-height: 1.4;
 
   margin:
     14px 0 0;
 }
 
 
-.message.success{
+.message.success {
 
-  color:#18794e;
+  color: #18794e;
 }
 
 
@@ -393,23 +392,23 @@ input:focus{
    BACK LINK
 ========================= */
 
-.back-link{
+.back-link {
 
-  display:inline-block;
+  display: inline-block;
 
-  margin-top:20px;
+  margin-top: 20px;
 
-  color:var(--maroon);
+  color: var(--maroon);
 
-  text-decoration:none;
+  text-decoration: none;
 
-  font-weight:bold;
+  font-weight: bold;
 }
 
 
-.back-link:hover{
+.back-link:hover {
 
-  text-decoration:underline;
+  text-decoration: underline;
 }
 
 
@@ -417,50 +416,51 @@ input:focus{
    MOBILE
 ========================= */
 
-@media(max-width:500px){
+@media(max-width:500px) {
 
-  .login-container{
+  .login-container {
 
-    padding:18px;
+    padding: 18px;
   }
 
 
-  .login-card{
+  .login-card {
 
     padding:
       28px 20px;
   }
 
 
-  h1{
+  h1 {
 
-    font-size:25px;
+    font-size: 25px;
   }
 
 
-  .fca-logo{
+  .fca-logo {
 
-    width:85px;
+    width: 85px;
 
-    height:85px;
+    height: 85px;
   }
 
 }
+
 /* =========================================================
    PASSWORD FIELD
 ========================================================= */
 
-.password-wrapper{
-  position:relative;
-  width:100%;
+.password-wrapper {
+  position: relative;
+  width: 100%;
 }
 
 
 /* PASSWORD INPUT */
 
-.password-wrapper input{
-  width:100%;
-  padding-right:52px;
+.password-wrapper input {
+  width: 100%;
+  padding-right: 52px;
 }
 
 
@@ -468,30 +468,30 @@ input:focus{
    PASSWORD TOGGLE
 ========================================================= */
 
-.password-toggle{
-  position:absolute;
+.password-toggle {
+  position: absolute;
 
-  top:50%;
-  right:12px;
+  top: 50%;
+  right: 12px;
 
-  transform:translateY(-50%);
+  transform: translateY(-50%);
 
-  width:34px;
-  height:34px;
+  width: 34px;
+  height: 34px;
 
-  padding:0;
-  margin:0;
+  padding: 0;
+  margin: 0;
 
-  border:none;
-  background:transparent;
+  border: none;
+  background: transparent;
 
-  display:flex;
-  align-items:center;
-  justify-content:center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-  cursor:pointer;
+  cursor: pointer;
 
-  color:#3e0714;
+  color: #3e0714;
 }
 
 
@@ -499,13 +499,13 @@ input:focus{
    SVG EYE
 ========================================================= */
 
-.password-toggle .eye-icon{
-  width:22px;
-  height:22px;
+.password-toggle .eye-icon {
+  width: 22px;
+  height: 22px;
 
-  display:block;
+  display: block;
 
-  pointer-events:none;
+  pointer-events: none;
 }
 
 
@@ -513,8 +513,8 @@ input:focus{
    HOVER
 ========================================================= */
 
-.password-toggle:hover{
-  opacity:0.7;
+.password-toggle:hover {
+  opacity: 0.7;
 }
 
 
@@ -522,15 +522,15 @@ input:focus{
    FOCUS
 ========================================================= */
 
-.password-toggle:focus{
-  outline:none;
+.password-toggle:focus {
+  outline: none;
 }
 
 
 /* Accessible keyboard focus */
 
-.password-toggle:focus-visible{
-  outline:2px solid #d5b15a;
-  outline-offset:2px;
-  border-radius:6px;
+.password-toggle:focus-visible {
+  outline: 2px solid #d5b15a;
+  outline-offset: 2px;
+  border-radius: 6px;
 }
